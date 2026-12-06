@@ -198,7 +198,13 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
 .l4foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
 
 /* ---------- 第 5/6 关 ---------- */
-.stagewrap{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#050d18;height:min(70vh,620px)}
+.stagewrap{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:min(70vh,620px);
+  background:
+    radial-gradient(120% 70% at 50% 118%,rgba(53,224,209,.14),transparent 62%),
+    radial-gradient(90% 60% at 50% -10%,rgba(124,92,255,.10),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(80,220,220,.055) 0 1px,transparent 1px 46px),
+    repeating-linear-gradient(90deg,rgba(80,220,220,.055) 0 1px,transparent 1px 46px),
+    linear-gradient(180deg,#07121f,#040a12)}
 .stagewrap canvas{display:block;width:100%;height:100%}
 .overlaybar{position:absolute;left:0;right:0;top:0;padding:10px 14px;display:flex;gap:10px;align-items:center;pointer-events:none}
 .obar{flex:1;height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
@@ -427,9 +433,222 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
 #lv4 .heart{letter-spacing:1px;font-size:14px}
 .l4hintbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .tagchip{font-size:11px;color:#9fd7e8;border:1px solid rgba(53,224,209,.28);border-radius:999px;padding:3px 10px;background:rgba(9,32,52,.5)}
+
+/* ================= v3：星空背景 / 关卡开场 / 霓虹 UI ================= */
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none}
+#app{z-index:1}
+body[data-lv="lv1"]{--acc:#35e0d1}
+body[data-lv="lv2"]{--acc:#4a9eff}
+body[data-lv="lv3"]{--acc:#a78bfa}
+body[data-lv="lv4"]{--acc:#5be08a}
+body[data-lv="lv5"]{--acc:#ff9d4d}
+body[data-lv="lv6"]{--acc:#ffd166}
+.lvtitle{position:relative;padding-left:14px}
+.lvtitle::before{content:'';position:absolute;left:0;top:50%;width:5px;height:62%;transform:translateY(-50%);border-radius:3px;
+  background:linear-gradient(180deg,var(--acc,#35e0d1),transparent);box-shadow:0 0 12px var(--acc,#35e0d1)}
+.topbar{border-bottom-color:rgba(53,224,209,.16);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:-60%;left:-80%;width:45%;height:220%;transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(190,240,255,.22),transparent);transition:left .5s ease;pointer-events:none}
+.btn:hover::after{left:135%}
+.lvcard{transition:transform .18s ease,border-color .2s ease,box-shadow .2s ease}
+.lvcard .wm{position:absolute;right:8px;bottom:-16px;font-family:var(--mono);font-size:78px;font-weight:900;letter-spacing:-6px;
+  color:rgba(120,200,255,.055);pointer-events:none;line-height:1}
+.lvcard:not(.locked):hover .wm{color:rgba(53,224,209,.11)}
+.stagewrap{box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px rgba(53,224,209,.10) inset,0 0 34px rgba(53,224,209,.06)}
+/* v3.4 卡片/选项质感 */
+.card,.quizopt,.bin{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.card:hover,.quizopt:hover,.bin:hover{transform:translateY(-2px);border-color:rgba(53,224,209,.45);box-shadow:0 12px 26px rgba(0,0,0,.38),0 0 0 1px rgba(53,224,209,.18)}
+.bin{background:linear-gradient(180deg,rgba(14,32,50,.92),rgba(8,18,30,.92))}
+.quizopt{background:linear-gradient(180deg,rgba(16,34,52,.9),rgba(9,20,33,.9))}
+.stagewrap::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;border-radius:16px;
+  background:repeating-linear-gradient(0deg,rgba(150,220,255,.035) 0 1px,transparent 1px 3px),
+  radial-gradient(125% 95% at 50% 45%,transparent 58%,rgba(0,0,0,.55) 100%)}
+.stagewrap::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:5;border-radius:16px;
+  background:
+   linear-gradient(90deg,rgba(53,224,209,.55),transparent 12%) top left/70px 1px no-repeat,
+   linear-gradient(180deg,rgba(53,224,209,.55),transparent 12%) top left/1px 70px no-repeat,
+   linear-gradient(270deg,rgba(53,224,209,.55),transparent 12%) top right/70px 1px no-repeat,
+   linear-gradient(180deg,rgba(53,224,209,.55),transparent 12%) top right/1px 70px no-repeat}
+.selectpane{background:radial-gradient(60% 80% at 50% 0%,rgba(53,224,209,.10),rgba(3,9,17,.92) 70%)!important;backdrop-filter:blur(2px)}
+.selectpane h3{background:linear-gradient(92deg,#fff,#9fe9ff 55%,#5cc9ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:1px;text-shadow:0 6px 22px rgba(53,224,209,.25)}
+.carbox{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s}
+.carbox:hover{transform:translateY(-6px) scale(1.03)}
+.manualtable.pick td:nth-child(1){width:20%;color:#e6f5ff;font-weight:700}
+.manualtable.pick td:nth-child(2){width:24%;color:#9dffd0;font-weight:700}
+.manualtable.pick td:nth-child(3){width:56%;font-size:11px;color:#b9d3e8}
+.manSec{font-size:13px;color:#ffd166;margin:14px 0 6px;padding-left:9px;border-left:3px solid rgba(255,209,102,.7)}
+
+/* ---------- 关卡开场 ---------- */
+#intro{position:fixed;inset:0;z-index:190;display:none;overflow:hidden;
+  background:radial-gradient(120% 95% at 50% 0%,#0a2440 0%,#050f1d 48%,#02060c 100%)}
+#intro.on{display:grid;place-items:center}
+#intro.out{opacity:0;transform:scale(1.04);transition:opacity .42s ease,transform .42s ease;pointer-events:none}
+.inSky{position:absolute;inset:0;opacity:.7;
+  background-image:radial-gradient(1.4px 1.4px at 30px 40px,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 160px 120px,rgba(190,230,255,.45),transparent),
+    radial-gradient(1.2px 1.2px at 250px 60px,rgba(255,255,255,.35),transparent);
+  background-size:320px 220px;animation:skyDrift 60s linear infinite}
+@keyframes skyDrift{to{background-position:-320px 220px}}
+.inGrid{position:absolute;left:-20%;right:-20%;bottom:-10%;height:58%;opacity:.42;
+  background-image:linear-gradient(rgba(53,224,209,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(53,224,209,.14) 1px,transparent 1px);
+  background-size:60px 44px;transform:perspective(420px) rotateX(64deg);transform-origin:50% 100%;
+  mask-image:linear-gradient(180deg,transparent,#000 45%,transparent)}
+.inBeam{position:absolute;top:-40%;left:-30%;width:40%;height:180%;transform:rotate(14deg);
+  background:linear-gradient(90deg,transparent,rgba(120,230,255,.10),transparent);animation:beam 6s ease-in-out infinite}
+@keyframes beam{0%,100%{left:-40%}50%{left:110%}}
+.inBox{position:relative;z-index:3;width:min(900px,92vw);text-align:center;padding:10px}
+.inTop{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:2.4px;color:#7fd8e8;
+  animation:inFade .5s ease both}
+.inDot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.4s infinite}
+.inTag{color:#ffd166;border:1px solid rgba(255,209,102,.35);border-radius:999px;padding:2px 10px;letter-spacing:1px}
+.inNo{font-family:var(--mono);font-size:clamp(86px,16vw,190px);font-weight:900;line-height:.86;letter-spacing:-.04em;margin:8px 0 0;
+  color:transparent;-webkit-text-stroke:2px rgba(120,225,255,.55);
+  background:linear-gradient(180deg,rgba(190,245,255,.28),rgba(53,224,209,.06));-webkit-background-clip:text;background-clip:text;
+  animation:inNo .75s cubic-bezier(.16,.9,.24,1) both}
+@keyframes inNo{from{opacity:0;transform:translateY(36px) scale(.88);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.inTitle{margin:4px 0 0;font-size:clamp(26px,4.4vw,52px);font-weight:900;letter-spacing:.06em;
+  background:linear-gradient(180deg,#fff,#bff4ff 45%,#4fd6e6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 26px rgba(53,224,209,.35));animation:inTitle .7s .1s cubic-bezier(.2,.9,.2,1) both}
+@keyframes inTitle{from{opacity:0;letter-spacing:.5em;transform:translateY(10px)}to{opacity:1;letter-spacing:.06em;transform:none}}
+.inEn{font-family:var(--mono);font-size:clamp(9px,1vw,12px);letter-spacing:.4em;color:#6fa6c2;margin-top:8px;animation:inFade .6s .2s both}
+.inStory{max-width:720px;margin:22px auto 0;font-size:clamp(13px,1.35vw,16px);line-height:1.95;color:#cfe6f5;min-height:3.9em;
+  border-left:2px solid rgba(53,224,209,.5);padding:2px 0 2px 16px;text-align:left;animation:inFade .6s .25s both}
+.inStory::after{content:'▊';color:var(--cyan);animation:blink .9s steps(1) infinite;margin-left:2px}
+.inRules{list-style:none;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px auto 0;max-width:820px;padding:0}
+.inRules li{font-size:11.5px;color:#a9c9dd;border:1px solid rgba(53,224,209,.22);background:rgba(9,32,52,.55);border-radius:999px;
+  padding:5px 12px;animation:inFade .5s both}
+.inRules li:nth-child(1){animation-delay:.5s}
+.inRules li:nth-child(2){animation-delay:.62s}
+.inRules li:nth-child(3){animation-delay:.74s}
+.inBtns{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:28px;animation:inFade .6s .8s both}
+.inHint{margin-top:12px;font-size:11px;color:#5f8299;letter-spacing:.5px;animation:inFade .6s .95s both}
+@keyframes inFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .inStory{font-size:12.5px;line-height:1.8}
+  .inRules{display:none}
+  .inNo{font-size:72px}
+}
+
+/* ---------- v3.1 开场/选车舞台/彩带 ---------- */
+#intro .inEarth{position:absolute;left:50%;bottom:-200vmin;width:230vmin;height:230vmin;margin-left:-115vmin;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle at 50% 8%,#2f8fcb 0%,#12475f 16%,#082436 40%,#02070d 66%);
+  box-shadow:0 -10px 90px rgba(53,224,209,.26),inset 0 10px 70px rgba(160,235,255,.22);opacity:.5;pointer-events:none}
+#intro .inGrid{z-index:1}
+#intro .inSky{z-index:0}
+.inNo{filter:drop-shadow(0 0 28px rgba(53,224,209,.32))}
+.inDots{display:flex;gap:7px;justify-content:center;margin-top:20px;animation:inFade .6s 1.05s both}
+.inDots i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--mono);font-size:10px;
+  color:#5c7f96;border:1px solid rgba(120,190,220,.22);background:rgba(6,18,30,.6);transition:.25s}
+.inDots i.done{color:#9ff0c4;border-color:rgba(91,224,138,.55);background:rgba(91,224,138,.10)}
+.inDots i.now{color:#04121c;background:linear-gradient(135deg,#7ff0e2,#35e0d1);border-color:transparent;font-weight:800;
+  box-shadow:0 0 18px rgba(53,224,209,.65);transform:scale(1.18)}
+.paneNo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-weight:900;font-size:min(48vh,360px);
+  letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(120,220,255,.09);pointer-events:none;line-height:1;z-index:0}
+.paneKicker{position:relative;z-index:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;color:#79c9dd;opacity:.85}
+.selectpane{background:
+  radial-gradient(70% 58% at 50% 40%,rgba(53,224,209,.16),transparent 72%),
+  repeating-linear-gradient(0deg,rgba(120,200,255,.055) 0 1px,transparent 1px 38px),
+  repeating-linear-gradient(90deg,rgba(120,200,255,.055) 0 1px,transparent 1px 38px),
+  radial-gradient(130% 130% at 50% 0%,#0a2338,#03080f 72%)!important}
+.selectpane::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 46% at 50% 108%,rgba(0,0,0,.72),transparent)}
+.selectpane h3,.selectpane .note,.selectpane .cars,.selectpane .carbox{position:relative;z-index:1}
+.carbox{background:linear-gradient(180deg,rgba(14,34,56,.86),rgba(4,10,18,.96));box-shadow:0 10px 26px rgba(0,0,0,.42)}
+.carbox.sel{border-color:rgba(53,224,209,.75);box-shadow:0 0 0 1px rgba(53,224,209,.45),0 18px 44px rgba(53,224,209,.22),inset 0 0 34px rgba(53,224,209,.10)}
+.carbox .cn{letter-spacing:.5px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:150;overflow:hidden}
+.cf{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;will-change:transform;animation:cfFall linear forwards}
+@keyframes cfFall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}8%{opacity:1}100%{opacity:.85;transform:translate3d(var(--dx),106vh,0) rotate(var(--rt))}}
+
+/* ---------- v3.2 首页 ---------- */
+#home .hero{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+#home .heroMain{flex:1 1 520px;min-width:0}
+.heroArt{position:relative;width:270px;height:210px;flex:0 0 auto;pointer-events:none}
+.heroArt .ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(53,224,209,.22);
+  transform:translate(-50%,-50%) rotate(-16deg) scaleY(.4)}
+.heroArt .ring.r1{width:250px;height:250px;box-shadow:0 0 34px rgba(53,224,209,.10) inset}
+.heroArt .ring.r2{width:190px;height:190px;border-color:rgba(74,158,255,.28);animation:spinA 18s linear infinite}
+.heroArt .ring.r3{width:130px;height:130px;border-style:dashed;border-color:rgba(167,139,250,.28);animation:spinB 12s linear infinite reverse}
+@keyframes spinA{from{transform:translate(-50%,-50%) rotate(-16deg) scaleY(.4) rotateZ(0)}to{transform:translate(-50%,-50%) rotate(-16deg) scaleY(.4) rotateZ(360deg)}}
+@keyframes spinB{from{transform:translate(-50%,-50%) rotate(-16deg) scaleY(.4) rotateZ(0)}to{transform:translate(-50%,-50%) rotate(-16deg) scaleY(.4) rotateZ(-360deg)}}
+.heroArt .core{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#9ff3ff,#1f7fb8 45%,#0a2236 70%);
+  box-shadow:0 0 34px rgba(53,224,209,.45),inset -6px -8px 18px rgba(0,0,0,.55);animation:breathe 6s ease-in-out infinite}
+.heroArt .sat{position:absolute;left:50%;top:50%;width:100%;height:100%;margin:-50% 0 0 -50%;animation:spinA 14s linear infinite}
+.heroArt .sat span{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);font-size:18px;filter:drop-shadow(0 0 8px rgba(53,224,209,.7))}
+.heroArt .halo{position:absolute;left:50%;top:50%;width:270px;height:270px;margin:-135px 0 0 -135px;border-radius:50%;
+  background:radial-gradient(circle,rgba(53,224,209,.14),transparent 62%);filter:blur(6px)}
+@media (max-width:820px){.heroArt{display:none}}
+.lvcard{--c:#35e0d1}
+.lvcard:nth-child(2){--c:#4a9eff}
+.lvcard:nth-child(3){--c:#a78bfa}
+.lvcard:nth-child(4){--c:#5be08a}
+.lvcard:nth-child(5){--c:#ff9d4d}
+.lvcard:nth-child(6){--c:#ffd166}
+.lvcard{border-color:rgba(30,66,102,.9)}
+.lvcard:not(.locked){border-color:rgba(53,224,209,.20)}
+.lvcard:not(.locked):hover{border-color:var(--c);box-shadow:0 18px 42px rgba(0,0,0,.42),0 0 0 1px var(--c) inset}
+.lvcard .no{color:var(--c);opacity:.85}
+.lvcard .wm{color:rgba(140,205,255,.07)}
+.lvcard .ft .rk{color:var(--c)}
+.lvcard.unlocked-now::before{content:'';position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  box-shadow:0 0 0 1px rgba(53,224,209,.55),0 0 30px -4px rgba(53,224,209,.5) inset;animation:cardPulse 2.8s ease-in-out infinite}
+@keyframes cardPulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  #intro *,.screen.active,.heroArt .ring,.heroArt .core,.heroArt .sat,.lvcard.unlocked-now::before{animation:none!important}
+}
+
+/* ---------- v3.3 过关过场 ---------- */
+#clearFx{position:fixed;inset:0;z-index:160;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(60% 50% at 50% 45%,rgba(53,224,209,.16),rgba(2,6,12,.72) 70%)}
+#clearFx.on{opacity:1}
+#clearFx.out{opacity:0}
+.cfBox{text-align:center;transform:scale(.86);transition:transform .5s cubic-bezier(.16,.9,.24,1)}
+#clearFx.on .cfBox{transform:scale(1)}
+.cfK{font-family:var(--mono);font-size:clamp(30px,5vw,64px);font-weight:900;letter-spacing:.14em;
+  background:linear-gradient(180deg,#fff,#9ff3ff 45%,#35e0d1);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 30px rgba(53,224,209,.5))}
+.cfT{margin-top:10px;font-size:clamp(14px,1.6vw,20px);color:#dff4ff;letter-spacing:2px}
+.cfS{margin-top:8px;font-size:12px;color:#ffd166;letter-spacing:3px}
+.cfLine{width:min(520px,70vw);height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,rgba(53,224,209,.8),transparent)}
+/* 选车/选人：底座 + 尺寸 */
+.carbox{position:relative;padding-bottom:14px}
+.carbox::after{content:'';position:absolute;left:50%;bottom:34px;width:76%;height:16px;margin-left:-38%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(53,224,209,.28),transparent);filter:blur(2px);pointer-events:none}
+.carbox.herobox{width:168px}
+.carbox.herobox canvas{width:140px;height:140px}
+.carbox canvas{width:172px;height:92px}
+.carbox.sel::after{background:radial-gradient(closest-side,rgba(53,224,209,.5),transparent)}
+
+/* ---------- v3.5 版式与第 2 关舞台 ---------- */
+#lv1 .wrap,#lv3 .wrap,#lv4 .wrap{min-height:calc(100vh - 142px);display:flex;flex-direction:column;justify-content:center;gap:2px}
+#lv2 #arena::after{content:"SORTING LINE · 02";position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+  font-family:var(--mono);font-size:clamp(18px,2.6vw,34px);letter-spacing:.42em;color:rgba(120,190,255,.055);
+  pointer-events:none;white-space:nowrap;z-index:1}
+#bins::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;
+  background:repeating-linear-gradient(90deg,rgba(53,224,209,.55) 0 26px,transparent 26px 46px);
+  animation:beltmove 1.6s linear infinite}
+@keyframes beltmove{from{background-position-x:0}to{background-position-x:46px}}
+
+/* ---------- v3.6 轨道环背景 ---------- */
+#lv1 .wrap,#lv3 .wrap,#lv4 .wrap{position:relative;overflow:hidden}
+#lv1 .wrap::before,#lv3 .wrap::before,#lv4 .wrap::before{
+  content:'';position:absolute;left:50%;top:50%;width:min(96vh,980px);aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;border:1px dashed rgba(53,224,209,.09);
+  box-shadow:0 0 0 70px rgba(53,224,209,.022),0 0 0 150px rgba(124,92,255,.018);
+  pointer-events:none;z-index:0;animation:orbitSpin 120s linear infinite}
+#lv1 .wrap::after,#lv3 .wrap::after,#lv4 .wrap::after{
+  content:'';position:absolute;left:50%;top:50%;width:min(66vh,660px);aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;border:1px solid rgba(124,92,255,.07);pointer-events:none;z-index:0}
+@keyframes orbitSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+#lv1 .wrap>*,#lv3 .wrap>*,#lv4 .wrap>*{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){#lv1 .wrap::before,#lv3 .wrap::before,#lv4 .wrap::before{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="bgfx"></canvas>
 <div id="boot">
   <canvas id="bootCv"></canvas>
   <div class="bootGlow"></div>
@@ -448,7 +667,7 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
     <div class="bootMeta" id="bootMeta">见习观察员 · 已通关 0/6 · 累计 0 分</div>
     <div class="bootTip">操作：按住卡片拖进箱子 · ← → 走动 · 空格跳跃 · J 开枪</div>
   </div>
-  <div class="bootFooter">v2.0 · 离线单文件 · 双击即用</div>
+  <div class="bootFooter">v3.0 · 剧情版 · 离线单文件 · 双击即用</div>
 </div>
 <div id="app">
   <header class="topbar">
@@ -456,6 +675,7 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
     <div class="rank" id="rankBadge">见习观察员</div>
     <div class="scorepill" id="scorePill">本关 <b>0</b> 分<span class="sep">·</span>累计 <b>0</b></div>
     <div class="top-actions">
+      <button class="btn small ghost" id="btnSfx" title="音效开关">🔊</button>
       <button class="btn small" id="btnLib">卫星库</button>
       <button class="btn small" id="btnHelp">帮助</button>
       <button class="btn small" id="btnReview">复习舱</button>
@@ -469,10 +689,17 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
     <section class="screen active" id="home">
       <div class="wrap">
         <div class="hero">
+          <div class="heroArt" aria-hidden="true">
+            <div class="halo"></div>
+            <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+            <div class="core"></div>
+            <div class="sat"><span>🛰</span></div>
+          </div>
           <div class="heroMain">
             <div class="heroKicker">LEVEL 01—06 · 六关闯到底</div>
             <div class="h1">从一颗卫星，到一套方案</div>
             <p class="sub">认星 → 分档 → 懂轨道 → 读波段 → 会选星 → 出方案。题库每局随机，答错自动进复习舱，段位随通关晋升。</p>
+            <p class="sub heroStory">你是池州地面站新到岗的调度员，老周带你走完这六关——最后一关的方案，要署你的名。</p>
             <div class="heroBar">
               <span class="hbLabel">轨道进度</span>
               <div class="hbTrack"><i id="heroProg"></i></div>
@@ -643,6 +870,8 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
             <button class="driveBtn brake" id="l5brake">刹车 ▼</button>
           </div>
           <div class="selectpane" id="carPane">
+            <div class="paneNo">05</div>
+            <div class="paneKicker">LEVEL 05 · DATA SOURCE GRAND PRIX</div>
             <h3>选择你的探测赛车</h3>
             <p class="note">四款涂装对应四类国产载荷，选一台喜欢的出发。</p>
             <div class="cars" id="carList"></div>
@@ -674,6 +903,8 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
             <button class="driveBtn" id="l6shoot">开枪 ✦</button>
           </div>
           <div class="selectpane" id="heroPane">
+            <div class="paneNo">06</div>
+            <div class="paneKicker">LEVEL 06 · FINAL MISSION</div>
             <h3>选择你的调度员</h3>
             <p class="note">四个形象都是同一套动作，选顺眼的即可。</p>
             <div class="cars" id="heroList"></div>
@@ -683,6 +914,24 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
     </section>
   </main>
 
+
+<div id="intro" aria-hidden="true">
+  <div class="inSky"></div>
+  <div class="inEarth"></div>
+  <div class="inGrid"></div>
+  <div class="inBeam"></div>
+  <div class="inBox">
+    <div class="inTop"><span id="inMission">MISSION 01 / 06</span><span class="inDot"></span><span class="inTag" id="inTag">认星</span></div>
+    <div class="inNo" id="inNo">01</div>
+    <h2 class="inTitle" id="inTitle">认星台</h2>
+    <div class="inEn" id="inEn">STAR IDENTIFICATION DECK</div>
+    <p class="inStory" id="inStory"></p>
+    <ul class="inRules" id="inRules"></ul>
+    <div class="inBtns"><button class="btn primary big" id="inGo">出发 ▶</button><button class="btn ghost" id="inSkip">跳过 ›</button></div>
+    <div class="inHint">按 空格 / 回车 出发　·　Esc 跳过</div>
+    <div class="inDots" id="inDots"></div>
+  </div>
+</div>
   <div id="toasts"></div>
   <div class="overlay hidden" id="overlay"><div class="modal" id="modalBox"></div></div>
 </div>
@@ -935,58 +1184,58 @@ const L4_POOL=[
    a 为正确选项下标数组（多选）
    ============================================================ */
 const L5_POOL=[
-{q:"黄山风景区做植被覆盖度估算，山地阴影很重，需要哪两类数据配合？",o:["Sentinel-2 多光谱","DEM 地形数据","MODIS 250 m","GF-7 立体像对"],a:[0,1],e:"Sentinel-2 的 10 m 红与近红外算 NDVI，DEM 用来做坡度坡向与阴影掩膜，避免把阴影当成低覆盖。MODIS 太粗，GF-7 幅宽小、成本高。",tip:"国产高分七号可提供高精度 DEM，与 Sentinel-2 组合是山地定量遥感的常见做法。",hint:"一个算植被指数，一个管地形阴影。"},
-{q:"监测池州长江岸线近 20 年的变化，最合理的组合是？",o:["Landsat 长序列","Sentinel-2 近期影像","MODIS 每日影像","TerraSAR-X 聚束"],a:[0,1],e:"Landsat 从 1980 年代起提供 30 m 长序列，看历史岸线；Sentinel-2 10 m 看近五年细节。MODIS 太粗，TerraSAR-X 幅宽太小、费用高。",tip:"我国高分系列与 Landsat、Sentinel-2 可衔接，做岸线、湿地长时序监测。",hint:"历史靠长序列，现在靠 10 m。"},
-{q:"城市黑臭水体排查，需要识别小型河道与排污口，选哪两颗？",o:["Sentinel-2","GF-2","MODIS","FY-4A"],a:[0,1],e:"Sentinel-2 10 m 多光谱对水体与叶绿素敏感，适合筛查；GF-2 0.8 m 能看清窄河道与排口位置。MODIS 与 FY-4A 像元太大。",tip:"高分二号 0.8 m 是国产城市精细调查的主力数据。",hint:"一个筛查、一个看清。"},
-{q:"矿山复绿成效评估，既要看植被长势，也要看裸地与蚀变矿物，选哪两颗？",o:["GF-6 WFV","GF-5 AHSI","Sentinel-1","MODIS"],a:[0,1],e:"GF-6 的红边与宽幅看植被恢复长势；GF-5 的 330 波段高光谱识别裸地与蚀变矿物。SAR 与 MODIS 不解决成分问题。",tip:"高分五号高光谱是国产矿物填图与生态调查的核心载荷。",hint:"一个管长势，一个管成分。"},
-{q:"湿地芦苇生物量估算，光学与雷达如何配合？",o:["Sentinel-2 算 NDVI","Sentinel-1 提供结构信息","Landsat-9 热红外","GOCI-II 水色"],a:[0,1],e:"光学 NDVI 反映绿度与覆盖，SAR 后向散射对茎秆结构、含水量与生物量敏感，两者回归建模精度更高。热红外与水色不直接给生物量。",tip:"国产高分三号同样可提供 C 波段后向散射，用于湿地生物量建模。",hint:"绿度 + 结构，两类信息互补。"},
-{q:"山区高速公路选线前期，需要地形与地表覆盖两类底图，选哪两个？",o:["资源三号/GF-7 立体像对","DEM 坡度坡向分析","MODIS 每日影像","GOCI-II"],a:[0,1],e:"ZY-3、GF-7 的立体像对可生成高精度 DEM，再做坡度坡向与工程地质解译；MODIS 与 GOCI-II 分辨率不足以支撑选线。",tip:"资源三号与高分七号是我国 1:5 万、1:1 万立体测图的主力。",hint:"先有地形，再谈线路。"},
-{q:"监测巢湖夏季蓝藻，需要日尺度高频水色，并要较高分辨率看清湖湾。",o:["Sentinel-2","GOCI-II","HY-1C 海洋一号C","Landsat-8"],a:[0,2],e:"HY-1C 提供每日水色，Sentinel-2 的 10 m 细节补湖湾。GOCI-II 是静止水色，但主要覆盖海域，对内陆湖不适用。",tip:"HY-1C 是我国自主海洋水色卫星，支撑近海与湖泊蓝藻、悬浮泥沙业务监测。",hint:"需要“每日水色”与“10 m 细节”各一颗。"},
-{q:"池州城市街区尺度城市热岛，反演地表温度。",o:["GF-2","Landsat-8/9 TIRS","SDGSAT-1","Sentinel-1"],a:[1,2],e:"Landsat TIRS 100 m 热红外是经典选择；SDGSAT-1 的 30 m 热红外更细，适合街区尺度。",tip:"SDGSAT-1 是我国科学卫星，30 m 热红外用于城市热环境研究。",hint:"找带热红外通道的卫星，注意分辨率。"},
-{q:"皖南水稻地块识别作物胁迫，需要红边波段。",o:["Landsat-5","GF-6 高分六号","Sentinel-2","MODIS"],a:[1,2],e:"GF-6 的 8 波段含红边与黄波段；Sentinel-2 的 B5/B6 红边也成熟。Landsat-5 没有红边。",tip:"高分六号是我国专门面向农业的卫星，自带红边、黄波段。",hint:"红边是关键词，注意哪些载荷真的有红边。"},
-{q:"皖南洪涝，持续阴雨多云，需要不受云影响识别淹没范围。",o:["Sentinel-2","Landsat-9","GF-3 高分三号 SAR","Sentinel-1"],a:[2,3],e:"光学在阴雨下失效，C 波段 SAR 可全天候成像，水体在 SAR 上呈暗斑。",tip:"高分三号是国产 C 波段多模式 SAR，云雾黑夜均可观测洪涝。",hint:"云雨天气，只能用雷达。"},
-{q:"做全国土地利用普查，需要大宽幅、中等分辨率的国产免费数据。",o:["WorldView-3","GF-1 WFV","SPOT-6","ICESat-2"],a:[1],e:"GF-1 WFV 四相机组合约 800 km 幅宽、16 m 分辨率，正是为宽幅普查设计。",tip:"高分一号 WFV 四相机组合 800 km 超大幅宽，支撑全国国土普查。",hint:"先排除亚米级商业星和激光测高。"},
-{q:"滑坡地质灾害，需要毫米级地面形变监测。",o:["GF-4","LT-1 陆地探测一号","Sentinel-2","Sentinel-1"],a:[1,3],e:"两者都是 SAR，可做重复轨道干涉；LT-1 为 L 波段，穿透植被更好。",tip:"陆地探测一号是我国自主 L 波段干涉 SAR 星座，用于滑坡沉降监测。",hint:"毫米级形变 = InSAR，必须选雷达。"},
-{q:"台风过境，需要分钟级持续凝视台风云系。",o:["Landsat-9","Sentinel-2","FY-4A 风云四号A","GF-7"],a:[2],e:"只有静止轨道能做到 15 分钟全盘、区域更快；FY-4A 是国产静止气象主力。",tip:"风云四号 A 国产静止气象卫星，15 分钟全盘扫描，台风监测业务主力。",hint:"分钟级凝视，只能是静止轨道。"},
-{q:"1:1 万比例尺立体测绘，获取高精度 DEM。",o:["MODIS","Sentinel-3","GF-7 高分七号","TerraSAR-X"],a:[2],e:"GF-7 双线阵 0.65 m 全色，专为 1:1 万立体测图设计。",tip:"高分七号国产亚米级双线阵立体测绘卫星，实现 1:1 万测图自主可控。",hint:"找“立体测绘”专用星。"},
-{q:"获取夜间城市灯光，开展社会经济研究。",o:["GF-3","珞珈一号01星","Landsat-8","VIIRS-DNB"],a:[1,3],e:"珞珈一号 130 m 夜光相机，VIIRS DNB 提供长序列日产品，两者互补。",tip:"珞珈一号是国产科研夜光遥感卫星，用于城市社会经济研究。",hint:"要有微光/夜光通道。"},
-{q:"大气污染 NO₂ 痕量气体监测。",o:["GF-2","GF-5 高分五号","Sentinel-5P","ZY-3"],a:[1,2],e:"GF-5 带大气痕量气体探测载荷，TROPOMI 全球日覆盖、灵敏度高。",tip:"高分五号搭载大气载荷，国产卫星实现痕量气体观测。",hint:"找大气专用载荷，不是普通光学。"},
-{q:"长江口悬浮泥沙季节变化，需要日尺度水色观测。",o:["HY-1C/D","GOCI-II","Sentinel-2","GF-7"],a:[0,1],e:"HY-1C/D 双星半日覆盖，GOCI-II 静止每小时一次；两者都适合高浊度河口。",tip:"HY-1C/D 双星组网实现半天一次全国近海覆盖。",hint:"河口泥沙要求高频 + 水色波段。"},
-{q:"城市违建巡查，需要亚米级影像看清单体建筑。",o:["GF-2","高景一号","MODIS","FY-4A"],a:[0,1],e:"GF-2 0.8 m、高景 0.5 m 都能分辨单体建筑；MODIS 与 FY-4A 像元太大。",tip:"高分二号是我国首颗民用亚米级光学卫星。",hint:"亚米级 = 小于 1 m。"},
-{q:"全国冬小麦面积调查，要求 16 m 宽幅、含红边。",o:["GF-6 WFV","GF-1 WFV","SPOT-6","WorldView-3"],a:[0,1],e:"GF-6 WFV 16 m 含红边，GF-1 WFV 16 m 宽幅；两者可组合作物普查。SPOT-6 是 1.5 m 商业星，幅宽小、成本高。",tip:"高分六号 8 波段 16 m 宽幅，是我国农业遥感专用星。",hint:"要“16 m + 宽幅”，不是越细越好。"},
-{q:"北极夏季海冰范围监测，需要穿云能力。",o:["Sentinel-1","HY-1C","Landsat-8","GF-2"],a:[0,1],e:"Sentinel-1 全天候 SAR 看冰水边界，HY-1C 提供海冰覆盖产品；光学受极区云与极夜限制。",tip:"HY-1C 是我国自主海洋卫星，具备极区海冰观测能力。",hint:"极区多云雾，优先雷达。"},
-{q:"矿山生态修复调查，需要高光谱找蚀变矿物 + 亚米级看现场。",o:["GF-5","GF-2","MODIS","GOCI-II"],a:[0,1],e:"GF-5 AHSI 330 波段识别蚀变矿物，GF-2 0.8 m 提供现场细节。",tip:"高分五号是我国首颗陆地大气综合高光谱卫星。",hint:"一个管“成分”，一个管“细节”。"},
-{q:"近海海温日尺度监测，用于养殖与台风预警。",o:["MODIS","FY-3D MERSI-II","Sentinel-2","GF-7"],a:[0,1],e:"两者都有 11/12 μm 分裂窗通道，可每日反演海温；GF-7 与 S2 没有热红外。",tip:"风云三号 D 的 MERSI-II 具备 250 m 热红外通道，国产海温产品主力。",hint:"海温反演必须有热红外。"},
-{q:"高原湖泊水位变化监测，需要厘米级高程。",o:["ICESat-2","Sentinel-3 SRAL","Landsat-8","GF-1"],a:[0,1],e:"激光与雷达高度计可直接测水面高程，精度厘米级；光学只能看面积。",tip:"我国可结合 Sentinel-3 高度计与国产光学做湖泊水位—面积联合监测。",hint:"水位是“高程”，不是“影像”。"},
-{q:"化工园区气体泄漏排查，需要痕量气体高灵敏探测。",o:["GF-5","Sentinel-5P","GF-3","PlanetScope"],a:[0,1],e:"GF-5 大气载荷与 TROPOMI 都能测 NO₂/SO₂ 等；GF-3 是雷达，Planet 是普通光学。",tip:"高分五号大气载荷可支撑国产污染气体监测。",hint:"普通光学看不到气体分子。"}
+{m:"黄山植被覆盖度",q:"黄山风景区做植被覆盖度估算，山地阴影很重，需要哪两类数据配合？",o:["Sentinel-2 多光谱","DEM 地形数据","MODIS 250 m","GF-7 立体像对"],a:[0,1],e:"Sentinel-2 的 10 m 红与近红外算 NDVI，DEM 用来做坡度坡向与阴影掩膜，避免把阴影当成低覆盖。MODIS 太粗，GF-7 幅宽小、成本高。",tip:"国产高分七号可提供高精度 DEM，与 Sentinel-2 组合是山地定量遥感的常见做法。",hint:"一个算植被指数，一个管地形阴影。"},
+{m:"池州长江岸线",q:"监测池州长江岸线近 20 年的变化，最合理的组合是？",o:["Landsat 长序列","Sentinel-2 近期影像","MODIS 每日影像","TerraSAR-X 聚束"],a:[0,1],e:"Landsat 从 1980 年代起提供 30 m 长序列，看历史岸线；Sentinel-2 10 m 看近五年细节。MODIS 太粗，TerraSAR-X 幅宽太小、费用高。",tip:"我国高分系列与 Landsat、Sentinel-2 可衔接，做岸线、湿地长时序监测。",hint:"历史靠长序列，现在靠 10 m。"},
+{m:"城市黑臭水体",q:"城市黑臭水体排查，需要识别小型河道与排污口，选哪两颗？",o:["Sentinel-2","GF-2","MODIS","FY-4A"],a:[0,1],e:"Sentinel-2 10 m 多光谱对水体与叶绿素敏感，适合筛查；GF-2 0.8 m 能看清窄河道与排口位置。MODIS 与 FY-4A 像元太大。",tip:"高分二号 0.8 m 是国产城市精细调查的主力数据。",hint:"一个筛查、一个看清。"},
+{m:"矿山复绿",q:"矿山复绿成效评估，既要看植被长势，也要看裸地与蚀变矿物，选哪两颗？",o:["GF-6 WFV","GF-5 AHSI","Sentinel-1","MODIS"],a:[0,1],e:"GF-6 的红边与宽幅看植被恢复长势；GF-5 的 330 波段高光谱识别裸地与蚀变矿物。SAR 与 MODIS 不解决成分问题。",tip:"高分五号高光谱是国产矿物填图与生态调查的核心载荷。",hint:"一个管长势，一个管成分。"},
+{m:"湿地芦苇生物量",q:"湿地芦苇生物量估算，光学与雷达如何配合？",o:["Sentinel-2 算 NDVI","Sentinel-1 提供结构信息","Landsat-9 热红外","GOCI-II 水色"],a:[0,1],e:"光学 NDVI 反映绿度与覆盖，SAR 后向散射对茎秆结构、含水量与生物量敏感，两者回归建模精度更高。热红外与水色不直接给生物量。",tip:"国产高分三号同样可提供 C 波段后向散射，用于湿地生物量建模。",hint:"绿度 + 结构，两类信息互补。"},
+{m:"山区高速选线",q:"山区高速公路选线前期，需要地形与地表覆盖两类底图，选哪两个？",o:["资源三号/GF-7 立体像对","DEM 坡度坡向分析","MODIS 每日影像","GOCI-II"],a:[0,1],e:"ZY-3、GF-7 的立体像对可生成高精度 DEM，再做坡度坡向与工程地质解译；MODIS 与 GOCI-II 分辨率不足以支撑选线。",tip:"资源三号与高分七号是我国 1:5 万、1:1 万立体测图的主力。",hint:"先有地形，再谈线路。"},
+{m:"巢湖蓝藻",q:"监测巢湖夏季蓝藻，需要日尺度高频水色，并要较高分辨率看清湖湾。",o:["Sentinel-2","GOCI-II","HY-1C 海洋一号C","Landsat-8"],a:[0,2],e:"HY-1C 提供每日水色，Sentinel-2 的 10 m 细节补湖湾。GOCI-II 是静止水色，但主要覆盖海域，对内陆湖不适用。",tip:"HY-1C 是我国自主海洋水色卫星，支撑近海与湖泊蓝藻、悬浮泥沙业务监测。",hint:"需要“每日水色”与“10 m 细节”各一颗。"},
+{m:"街区热岛",q:"池州城市街区尺度城市热岛，反演地表温度。",o:["GF-2","Landsat-8/9 TIRS","SDGSAT-1","Sentinel-1"],a:[1,2],e:"Landsat TIRS 100 m 热红外是经典选择；SDGSAT-1 的 30 m 热红外更细，适合街区尺度。",tip:"SDGSAT-1 是我国科学卫星，30 m 热红外用于城市热环境研究。",hint:"找带热红外通道的卫星，注意分辨率。"},
+{m:"水稻胁迫（红边）",q:"皖南水稻地块识别作物胁迫，需要红边波段。",o:["Landsat-5","GF-6 高分六号","Sentinel-2","MODIS"],a:[1,2],e:"GF-6 的 8 波段含红边与黄波段；Sentinel-2 的 B5/B6 红边也成熟。Landsat-5 没有红边。",tip:"高分六号是我国专门面向农业的卫星，自带红边、黄波段。",hint:"红边是关键词，注意哪些载荷真的有红边。"},
+{m:"皖南洪涝",q:"皖南洪涝，持续阴雨多云，需要不受云影响识别淹没范围。",o:["Sentinel-2","Landsat-9","GF-3 高分三号 SAR","Sentinel-1"],a:[2,3],e:"光学在阴雨下失效，C 波段 SAR 可全天候成像，水体在 SAR 上呈暗斑。",tip:"高分三号是国产 C 波段多模式 SAR，云雾黑夜均可观测洪涝。",hint:"云雨天气，只能用雷达。"},
+{m:"全国土地普查",q:"做全国土地利用普查，需要大宽幅、中等分辨率的国产免费数据。",o:["WorldView-3","GF-1 WFV","SPOT-6","ICESat-2"],a:[1],e:"GF-1 WFV 四相机组合约 800 km 幅宽、16 m 分辨率，正是为宽幅普查设计。",tip:"高分一号 WFV 四相机组合 800 km 超大幅宽，支撑全国国土普查。",hint:"先排除亚米级商业星和激光测高。"},
+{m:"滑坡形变",q:"滑坡地质灾害，需要毫米级地面形变监测。",o:["GF-4","LT-1 陆地探测一号","Sentinel-2","Sentinel-1"],a:[1,3],e:"两者都是 SAR，可做重复轨道干涉；LT-1 为 L 波段，穿透植被更好。",tip:"陆地探测一号是我国自主 L 波段干涉 SAR 星座，用于滑坡沉降监测。",hint:"毫米级形变 = InSAR，必须选雷达。"},
+{m:"台风凝视",q:"台风过境，需要分钟级持续凝视台风云系。",o:["Landsat-9","Sentinel-2","FY-4A 风云四号A","GF-7"],a:[2],e:"只有静止轨道能做到 15 分钟全盘、区域更快；FY-4A 是国产静止气象主力。",tip:"风云四号 A 国产静止气象卫星，15 分钟全盘扫描，台风监测业务主力。",hint:"分钟级凝视，只能是静止轨道。"},
+{m:"1:1 万立体测绘",q:"1:1 万比例尺立体测绘，获取高精度 DEM。",o:["MODIS","Sentinel-3","GF-7 高分七号","TerraSAR-X"],a:[2],e:"GF-7 双线阵 0.65 m 全色，专为 1:1 万立体测图设计。",tip:"高分七号国产亚米级双线阵立体测绘卫星，实现 1:1 万测图自主可控。",hint:"找“立体测绘”专用星。"},
+{m:"城市夜光",q:"获取夜间城市灯光，开展社会经济研究。",o:["GF-3","珞珈一号01星","Landsat-8","VIIRS-DNB"],a:[1,3],e:"珞珈一号 130 m 夜光相机，VIIRS DNB 提供长序列日产品，两者互补。",tip:"珞珈一号是国产科研夜光遥感卫星，用于城市社会经济研究。",hint:"要有微光/夜光通道。"},
+{m:"大气 NO2",q:"大气污染 NO₂ 痕量气体监测。",o:["GF-2","GF-5 高分五号","Sentinel-5P","ZY-3"],a:[1,2],e:"GF-5 带大气痕量气体探测载荷，TROPOMI 全球日覆盖、灵敏度高。",tip:"高分五号搭载大气载荷，国产卫星实现痕量气体观测。",hint:"找大气专用载荷，不是普通光学。"},
+{m:"长江口泥沙",q:"长江口悬浮泥沙季节变化，需要日尺度水色观测。",o:["HY-1C/D","GOCI-II","Sentinel-2","GF-7"],a:[0,1],e:"HY-1C/D 双星半日覆盖，GOCI-II 静止每小时一次；两者都适合高浊度河口。",tip:"HY-1C/D 双星组网实现半天一次全国近海覆盖。",hint:"河口泥沙要求高频 + 水色波段。"},
+{m:"城市违建",q:"城市违建巡查，需要亚米级影像看清单体建筑。",o:["GF-2","高景一号","MODIS","FY-4A"],a:[0,1],e:"GF-2 0.8 m、高景 0.5 m 都能分辨单体建筑；MODIS 与 FY-4A 像元太大。",tip:"高分二号是我国首颗民用亚米级光学卫星。",hint:"亚米级 = 小于 1 m。"},
+{m:"冬小麦面积",q:"全国冬小麦面积调查，要求 16 m 宽幅、含红边。",o:["GF-6 WFV","GF-1 WFV","SPOT-6","WorldView-3"],a:[0,1],e:"GF-6 WFV 16 m 含红边，GF-1 WFV 16 m 宽幅；两者可组合作物普查。SPOT-6 是 1.5 m 商业星，幅宽小、成本高。",tip:"高分六号 8 波段 16 m 宽幅，是我国农业遥感专用星。",hint:"要“16 m + 宽幅”，不是越细越好。"},
+{m:"北极海冰",q:"北极夏季海冰范围监测，需要穿云能力。",o:["Sentinel-1","HY-1C","Landsat-8","GF-2"],a:[0,1],e:"Sentinel-1 全天候 SAR 看冰水边界，HY-1C 提供海冰覆盖产品；光学受极区云与极夜限制。",tip:"HY-1C 是我国自主海洋卫星，具备极区海冰观测能力。",hint:"极区多云雾，优先雷达。"},
+{m:"矿山生态修复",q:"矿山生态修复调查，需要高光谱找蚀变矿物 + 亚米级看现场。",o:["GF-5","GF-2","MODIS","GOCI-II"],a:[0,1],e:"GF-5 AHSI 330 波段识别蚀变矿物，GF-2 0.8 m 提供现场细节。",tip:"高分五号是我国首颗陆地大气综合高光谱卫星。",hint:"一个管“成分”，一个管“细节”。"},
+{m:"近海海温",q:"近海海温日尺度监测，用于养殖与台风预警。",o:["MODIS","FY-3D MERSI-II","Sentinel-2","GF-7"],a:[0,1],e:"两者都有 11/12 μm 分裂窗通道，可每日反演海温；GF-7 与 S2 没有热红外。",tip:"风云三号 D 的 MERSI-II 具备 250 m 热红外通道，国产海温产品主力。",hint:"海温反演必须有热红外。"},
+{m:"高原湖泊水位",q:"高原湖泊水位变化监测，需要厘米级高程。",o:["ICESat-2","Sentinel-3 SRAL","Landsat-8","GF-1"],a:[0,1],e:"激光与雷达高度计可直接测水面高程，精度厘米级；光学只能看面积。",tip:"我国可结合 Sentinel-3 高度计与国产光学做湖泊水位—面积联合监测。",hint:"水位是“高程”，不是“影像”。"},
+{m:"化工气体泄漏",q:"化工园区气体泄漏排查，需要痕量气体高灵敏探测。",o:["GF-5","Sentinel-5P","GF-3","PlanetScope"],a:[0,1],e:"GF-5 大气载荷与 TROPOMI 都能测 NO₂/SO₂ 等；GF-3 是雷达，Planet 是普通光学。",tip:"高分五号大气载荷可支撑国产污染气体监测。",hint:"普通光学看不到气体分子。"}
 ];
 
 /* ============================================================
    数据 · 第 6 关：障碍题（10 题抽取 6）+ 终点 Boss（固定）
    ============================================================ */
 const L6_POOL=[
-{q:"长江池州段做“岸线—湿地—城市”一体化监测，需要宽幅普查、亚米细节与全天候三类能力，选哪三颗？",o:["GF-1 WFV","GF-2","Sentinel-1","MODIS"],a:[0,1,2],e:"GF-1 WFV 16 m、800 km 幅宽做流域普查；GF-2 0.8 m 看岸线与建筑细节；Sentinel-1 穿云补阴雨天的水面与淹没范围。MODIS 太粗。",tip:"高分一号宽幅 + 高分二号亚米 + SAR，是国产“普查—详查—应急”的典型组合。",hint:"宽、细、穿云，各一颗。"},
-{q:"皖南茶园春季霜冻预警，需要夜间地表温度与地块长势两类信息，怎么选？",o:["MODIS/FY-3D 夜间地表温度","GF-6 红边长势","Sentinel-3 水色","GOCI-II"],a:[0,1],e:"霜冻看夜间最低地温，MODIS、FY-3D 的 11/12 μm 分裂窗可每日反演；GF-6 红边看冻后长势恢复。水色载荷与霜冻无关。",tip:"风云三号 D 的 250 m 热红外通道可支撑国产夜间地温与霜冻监测。",hint:"一个测温度，一个看长势。"},
-{q:"平天湖汛期做“水质—岸带—淹没”三件事，最合理的组合是？",o:["HY-1C 水色","GF-6 宽幅岸带","GF-3 SAR 淹没范围","Landsat-9 热红外"],a:[0,1,2],e:"HY-1C 每日水色看叶绿素与浊度；GF-6 16 m 宽幅看岸带植被与泥沙；GF-3 穿云提取淹没边界。热红外不是汛期淹没的主数据。",tip:"海洋一号 C、高分六号、高分三号分别覆盖水色、宽幅光学与雷达应急。",hint:"水色、岸带、淹没，三条线。"},
-{q:"对长江中下游流域做长时间序列农作物监测，既要大区域普查，又要地块级胁迫识别，选国产组合。",o:["GF-6 WFV","GF-1 WFV","Landsat-5","WorldView-3"],a:[0,1],e:"GF-6 的 16 m 红边负责地块胁迫，GF-1 WFV 的 800 km 宽幅负责流域普查，两者同为国产、可长期业务运行。",tip:"我国高分系列已构建起国产农业遥感业务观测体系。",hint:"一大区域、一地块，各选一颗国产星。"},
-{q:"东南沿海夏季台风频发：①分钟级跟踪台风云系；②台风过后云雨条件下识别淹没范围。",o:["FY-4A","GF-3","Sentinel-2","MODIS"],a:[0,1],e:"FY-4A 静止 15 分钟全盘跟踪云系；GF-3 C 波段 SAR 穿云提取淹没范围。",tip:"风云四号盯台风、高分三号看洪涝，是国产灾害应急的经典组合。",hint:"一个静止、一个雷达。"},
-{q:"巢湖流域长期蓝藻监测：既要日内高频捕捉暴发，也要较高分辨率看清湖湾细节。",o:["HY-1C","Sentinel-2","Landsat-8","GF-7"],a:[0,1],e:"HY-1C 每日水色捕捉暴发，Sentinel-2 10 m 看湖湾细节；Landsat 16 天太慢，GF-7 无专门水色波段。",tip:"海洋一号 C 是我国自主水色卫星，可支撑内陆湖泊蓝藻监测。",hint:"高频 + 细节，各一颗。"},
-{q:"南方山区滑坡隐患：需要长期毫米级形变，同时要光学影像做地貌解译。",o:["LT-1","GF-2","GF-7","MODIS"],a:[0,1,2],e:"LT-1 的 L 波段 InSAR 测形变；GF-2 0.8 m 或 GF-7 0.65 m 做地貌与承灾体解译。MODIS 太粗。",tip:"陆地探测一号是国产 L 波段干涉 SAR 星座，专为地质灾害形变监测设计。",hint:"形变靠雷达，解译靠亚米光学。"},
-{q:"全国生态环境业务监测，灾害发生后快速获取 16 m 宽覆盖影像。",o:["HJ-2A/B","GF-1 WFV","Landsat-9","SPOT-6"],a:[0],e:"HJ-2A/B 双星 16 m、4 天重访，是环境减灾业务星座；Landsat 重访太慢，SPOT-6 幅宽小且商业。",tip:"环境减灾二号接替环境一号，是我国环境灾害监测的业务星座。",hint:"关键词是“环境减灾”与“4 天”。"},
-{q:"城市热岛 + 夜光两个维度评估城市发展，选国产数据源。",o:["SDGSAT-1","珞珈一号","Landsat-8","GF-3"],a:[0,1],e:"SDGSAT-1 同时带 30 m 热红外与微光，珞珈一号 130 m 夜光；两者可交叉验证。",tip:"SDGSAT-1 是全球首颗服务联合国可持续发展目标的科学卫星。",hint:"一颗星若能同时给热与光，最省事。"},
-{q:"黄淮海平原冬小麦旱情监测，需要长时序长势 + 土壤水分。",o:["GF-6","SMAP","MODIS","WorldView-3"],a:[0,1,2],e:"GF-6 红边看长势，MODIS 建长序列，SMAP 提供根区土壤水分；WorldView-3 幅宽太小、成本高。",tip:"国产高分六号 + 国际土壤水分产品，是旱情监测的常用组合。",hint:"旱情 = 长势 + 水分，两条线都要。"},
-{q:"长三角城市扩张四十年变化，需要长序列 + 近期高分辨率。",o:["Landsat 系列","高景一号","Sentinel-1","GOCI-II"],a:[0,1],e:"Landsat 1980s 起的长序列做历史边界，高景 0.5 m 做近期细节；GOCI-II 是水色，Sentinel-1 是雷达。",tip:"国产高景一号 0.5 m 可与 Landsat 长序列衔接，做城市扩张分析。",hint:"历史靠长序列，现在靠亚米。"},
-{q:"青藏高原冰川变化，需要边界与高程两类证据。",o:["Sentinel-2","ICESat-2","GF-3","MODIS"],a:[0,1],e:"Sentinel-2 10 m 提冰川边界，ICESat-2 激光测高程变化；MODIS 太粗，GF-3 雷达对冰面区分有限。",tip:"我国可结合国产高分光学与激光测高开展冰川监测。",hint:"边界用光学、高程用激光。"},
-{q:"港口与近海船舶监测，要求全天候、可辨单体船只。",o:["Sentinel-1","吉林一号","GF-2","Landsat-8"],a:[0,1],e:"Sentinel-1 SAR 全天候发现船只，吉林一号 0.5 m 光学做身份确认；Landsat 重访太慢。",tip:"国产吉林一号具备视频成像能力，可用于船舶动态确认。",hint:"一个管“有没有”，一个管“是谁”。"}
+{m:"岸线—湿地—城市",q:"长江池州段做“岸线—湿地—城市”一体化监测，需要宽幅普查、亚米细节与全天候三类能力，选哪三颗？",o:["GF-1 WFV","GF-2","Sentinel-1","MODIS"],a:[0,1,2],e:"GF-1 WFV 16 m、800 km 幅宽做流域普查；GF-2 0.8 m 看岸线与建筑细节；Sentinel-1 穿云补阴雨天的水面与淹没范围。MODIS 太粗。",tip:"高分一号宽幅 + 高分二号亚米 + SAR，是国产“普查—详查—应急”的典型组合。",hint:"宽、细、穿云，各一颗。"},
+{m:"茶园霜冻",q:"皖南茶园春季霜冻预警，需要夜间地表温度与地块长势两类信息，怎么选？",o:["MODIS/FY-3D 夜间地表温度","GF-6 红边长势","Sentinel-3 水色","GOCI-II"],a:[0,1],e:"霜冻看夜间最低地温，MODIS、FY-3D 的 11/12 μm 分裂窗可每日反演；GF-6 红边看冻后长势恢复。水色载荷与霜冻无关。",tip:"风云三号 D 的 250 m 热红外通道可支撑国产夜间地温与霜冻监测。",hint:"一个测温度，一个看长势。"},
+{m:"平天湖汛期三件事",q:"平天湖汛期做“水质—岸带—淹没”三件事，最合理的组合是？",o:["HY-1C 水色","GF-6 宽幅岸带","GF-3 SAR 淹没范围","Landsat-9 热红外"],a:[0,1,2],e:"HY-1C 每日水色看叶绿素与浊度；GF-6 16 m 宽幅看岸带植被与泥沙；GF-3 穿云提取淹没边界。热红外不是汛期淹没的主数据。",tip:"海洋一号 C、高分六号、高分三号分别覆盖水色、宽幅光学与雷达应急。",hint:"水色、岸带、淹没，三条线。"},
+{m:"长江中下游农作",q:"对长江中下游流域做长时间序列农作物监测，既要大区域普查，又要地块级胁迫识别，选国产组合。",o:["GF-6 WFV","GF-1 WFV","Landsat-5","WorldView-3"],a:[0,1],e:"GF-6 的 16 m 红边负责地块胁迫，GF-1 WFV 的 800 km 宽幅负责流域普查，两者同为国产、可长期业务运行。",tip:"我国高分系列已构建起国产农业遥感业务观测体系。",hint:"一大区域、一地块，各选一颗国产星。"},
+{m:"台风与淹没",q:"东南沿海夏季台风频发：①分钟级跟踪台风云系；②台风过后云雨条件下识别淹没范围。",o:["FY-4A","GF-3","Sentinel-2","MODIS"],a:[0,1],e:"FY-4A 静止 15 分钟全盘跟踪云系；GF-3 C 波段 SAR 穿云提取淹没范围。",tip:"风云四号盯台风、高分三号看洪涝，是国产灾害应急的经典组合。",hint:"一个静止、一个雷达。"},
+{m:"巢湖蓝藻长序列",q:"巢湖流域长期蓝藻监测：既要日内高频捕捉暴发，也要较高分辨率看清湖湾细节。",o:["HY-1C","Sentinel-2","Landsat-8","GF-7"],a:[0,1],e:"HY-1C 每日水色捕捉暴发，Sentinel-2 10 m 看湖湾细节；Landsat 16 天太慢，GF-7 无专门水色波段。",tip:"海洋一号 C 是我国自主水色卫星，可支撑内陆湖泊蓝藻监测。",hint:"高频 + 细节，各一颗。"},
+{m:"南方山区滑坡",q:"南方山区滑坡隐患：需要长期毫米级形变，同时要光学影像做地貌解译。",o:["LT-1","GF-2","GF-7","MODIS"],a:[0,1,2],e:"LT-1 的 L 波段 InSAR 测形变；GF-2 0.8 m 或 GF-7 0.65 m 做地貌与承灾体解译。MODIS 太粗。",tip:"陆地探测一号是国产 L 波段干涉 SAR 星座，专为地质灾害形变监测设计。",hint:"形变靠雷达，解译靠亚米光学。"},
+{m:"全国生态应急",q:"全国生态环境业务监测，灾害发生后快速获取 16 m 宽覆盖影像。",o:["HJ-2A/B","GF-1 WFV","Landsat-9","SPOT-6"],a:[0],e:"HJ-2A/B 双星 16 m、4 天重访，是环境减灾业务星座；Landsat 重访太慢，SPOT-6 幅宽小且商业。",tip:"环境减灾二号接替环境一号，是我国环境灾害监测的业务星座。",hint:"关键词是“环境减灾”与“4 天”。"},
+{m:"城市热岛与夜光",q:"城市热岛 + 夜光两个维度评估城市发展，选国产数据源。",o:["SDGSAT-1","珞珈一号","Landsat-8","GF-3"],a:[0,1],e:"SDGSAT-1 同时带 30 m 热红外与微光，珞珈一号 130 m 夜光；两者可交叉验证。",tip:"SDGSAT-1 是全球首颗服务联合国可持续发展目标的科学卫星。",hint:"一颗星若能同时给热与光，最省事。"},
+{m:"冬小麦旱情",q:"黄淮海平原冬小麦旱情监测，需要长时序长势 + 土壤水分。",o:["GF-6","SMAP","MODIS","WorldView-3"],a:[0,1,2],e:"GF-6 红边看长势，MODIS 建长序列，SMAP 提供根区土壤水分；WorldView-3 幅宽太小、成本高。",tip:"国产高分六号 + 国际土壤水分产品，是旱情监测的常用组合。",hint:"旱情 = 长势 + 水分，两条线都要。"},
+{m:"长三角城市扩张",q:"长三角城市扩张四十年变化，需要长序列 + 近期高分辨率。",o:["Landsat 系列","高景一号","Sentinel-1","GOCI-II"],a:[0,1],e:"Landsat 1980s 起的长序列做历史边界，高景 0.5 m 做近期细节；GOCI-II 是水色，Sentinel-1 是雷达。",tip:"国产高景一号 0.5 m 可与 Landsat 长序列衔接，做城市扩张分析。",hint:"历史靠长序列，现在靠亚米。"},
+{m:"青藏高原冰川",q:"青藏高原冰川变化，需要边界与高程两类证据。",o:["Sentinel-2","ICESat-2","GF-3","MODIS"],a:[0,1],e:"Sentinel-2 10 m 提冰川边界，ICESat-2 激光测高程变化；MODIS 太粗，GF-3 雷达对冰面区分有限。",tip:"我国可结合国产高分光学与激光测高开展冰川监测。",hint:"边界用光学、高程用激光。"},
+{m:"港口船舶",q:"港口与近海船舶监测，要求全天候、可辨单体船只。",o:["Sentinel-1","吉林一号","GF-2","Landsat-8"],a:[0,1],e:"Sentinel-1 SAR 全天候发现船只，吉林一号 0.5 m 光学做身份确认；Landsat 重访太慢。",tip:"国产吉林一号具备视频成像能力，可用于船舶动态确认。",hint:"一个管“有没有”，一个管“是谁”。"}
 ];
 
 const L6_BOSS={
 title:"终点 Boss 闸门 · 平天湖综合监测方案",
 intro:"针对平天湖，构建一套完整国产卫星监测方案，覆盖三个场景。每问可多选。",
 qs:[
-{q:"① 日内蓝藻暴发高频监测，选哪颗？",o:["HY-1C 海洋一号C","FY-4A 风云四号A","Landsat-8","MODIS"],a:[0],e:"HY-1C 的水色载荷每日过境，COCTS/CZI 可反演叶绿素与藻蓝蛋白，是日内高频监测主选。"},
-{q:"② 季度尺度高分辨率湖湾泥沙与岸带植被，选哪颗？",o:["GF-6 高分六号","GF-2 高分二号","Sentinel-3","MODIS"],a:[0],e:"GF-6 的 16 m 8 波段含红边与黄波段，兼顾泥沙与植被；若需更细湖湾边界，可加 GF-2 0.8 m 补细节。"},
-{q:"③ 极端暴雨、多云阴雨条件下识别淹没区，选哪颗？",o:["GF-3 高分三号","Sentinel-2","Landsat-9","HY-1C"],a:[0],e:"GF-3 C 波段 SAR 穿云成像，水体呈低后向散射暗斑，是汛期应急主选。"}
+{m:"Boss①日内蓝藻",q:"① 日内蓝藻暴发高频监测，选哪颗？",o:["HY-1C 海洋一号C","FY-4A 风云四号A","Landsat-8","MODIS"],a:[0],e:"HY-1C 的水色载荷每日过境，COCTS/CZI 可反演叶绿素与藻蓝蛋白，是日内高频监测主选。"},
+{m:"Boss②湖湾细节",q:"② 季度尺度高分辨率湖湾泥沙与岸带植被，选哪颗？",o:["GF-6 高分六号","GF-2 高分二号","Sentinel-3","MODIS"],a:[0],e:"GF-6 的 16 m 8 波段含红边与黄波段，兼顾泥沙与植被；若需更细湖湾边界，可加 GF-2 0.8 m 补细节。"},
+{m:"Boss③暴雨淹没",q:"③ 极端暴雨、多云阴雨条件下识别淹没区，选哪颗？",o:["GF-3 高分三号","Sentinel-2","Landsat-9","HY-1C"],a:[0],e:"GF-3 C 波段 SAR 穿云成像，水体呈低后向散射暗斑，是汛期应急主选。"}
 ]};
 
 /* ============================================================
@@ -1055,6 +1304,7 @@ function addScore(n){
   RUN.score+=n;
   if(n>0)RUN.ok++;else RUN.bad++;
   paintScore();floatDelta(n);
+  try{ n>0?SFX.good():SFX.bad(); }catch(e){}
 }
 function paintScore(){
   const pill=$('#scorePill');if(!pill)return;
@@ -1084,6 +1334,42 @@ function autoAdvance(id,note){
   if(rec)toast('本关得分 '+rec.score+' 分，已记入成绩单','gold');
   toast(note||'生命耗尽，自动进入下一关','bad');
   setTimeout(()=>{ if(next)goLevel(next.id); else goHome(); },1500);
+}
+
+/* ---------------- 过关过场 ---------------- */
+function stageClear(lv){
+  try{
+    const old=document.getElementById('clearFx'); if(old)old.remove();
+    const el=document.createElement('div'); el.id='clearFx';
+    el.innerHTML='<div class="cfBox"><div class="cfK">STAGE CLEAR</div><div class="cfLine"></div>'+
+      '<div class="cfT">'+lv.no+' · '+lv.name+'</div>'+
+      '<div class="cfS">'+RANKS[S.rank]+'</div></div>';
+    document.body.appendChild(el);
+    requestAnimationFrame(()=>el.classList.add('on'));
+    setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),600);},2100);
+  }catch(e){}
+}
+
+/* ---------------- 通关彩带 ---------------- */
+function celebrate(n){
+  let box=$('#confetti');
+  if(!box){ box=document.createElement('div'); box.id='confetti'; document.body.appendChild(box); }
+  const cols=['#35e0d1','#4a9eff','#ffd166','#ff8a65','#a78bfa','#5be08a','#ffffff'];
+  const total=n||80;
+  for(let i=0;i<total;i++){
+    const d=document.createElement('i');
+    d.className='cf';
+    const w=5+Math.random()*6;
+    d.style.left=(Math.random()*100)+'vw';
+    d.style.width=w+'px'; d.style.height=(w*1.6+4)+'px';
+    d.style.background=cols[Math.floor(Math.random()*cols.length)];
+    d.style.setProperty('--dx',((Math.random()-0.5)*40).toFixed(1)+'vw');
+    d.style.setProperty('--rt',(Math.random()*900-450).toFixed(0)+'deg');
+    d.style.animationDuration=(2.2+Math.random()*2.4).toFixed(2)+'s';
+    d.style.animationDelay=(Math.random()*0.5).toFixed(2)+'s';
+    box.appendChild(d);
+    setTimeout(()=>d.remove(),5200);
+  }
 }
 
 /* ---------------- 提示 ---------------- */
@@ -1200,6 +1486,19 @@ function feedbackHTML(q,ok){
   return '<div class="explain '+(ok?'':'bad')+'"><b>'+(ok?'✓ 正确':'✗ 答错了')+'</b>　'+q.e+
     (q.tip?'<div class="achievement">🇨🇳 '+q.tip+'</div>':'')+'</div>';
 }
+
+/* ---------------- 按题库生成速查手册（保证与题目同源） ---------------- */
+function manEsc(t){
+  return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function manualFromPool(pool,c1,c2,c3){
+  const rows=(pool||[]).map(q=>{
+    const ans=(q.a||[]).map(i=>q.o[i]).filter(Boolean).join(' + ');
+    return '<tr><td>'+manEsc(q.m||q.q)+'</td><td>'+manEsc(ans)+'</td><td>'+manEsc(q.e||'')+'</td></tr>';
+  }).join('');
+  return '<table class="manualtable pick"><thead><tr><th>'+c1+'</th><th>'+c2+'</th><th>'+c3+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+
 /* ---------------- 手册（2 次 · 30 秒） ---------------- */
 const MAN={};
 const MANUAL_TITLE={lv1:'卫星参数速查',lv2:'分辨率分档',lv3:'轨道与重访速查',lv4:'波段—应用速查',lv5:'应用选星手册',lv6:'综合方案速查'};
@@ -1257,17 +1556,17 @@ lv3:{
 },
 lv4:{
  how:'左边点一个波段，右边点一个现象，连对锁绿；连错自动弹回并给解析。连续两轮零错通关。',
- keys:['每轮 6 组，左列右列顺序都会打乱。','连错不仅会弹回，还会计入本轮错误，连续计数清零。','手册里有波段—应用对照表，30 秒。'],
+ keys:['每轮 6 组，左列右列顺序都会打乱。','连错不仅会弹回，还会计入本轮错误，连续计数清零。','手册里有 30 行波段—应用对照表，45 秒。'],
  score:'连对 +6 分，连错 −5 分，连续两轮通关 +40 分；连错满 5 次自动进入第 5 关。'
 },
 lv5:{
  how:'完全手动驾驶：踩油门才走，松手就停；路上有路障锥，按空格跳过去，撞上要扣分。',
- keys:['油门：↑ / W / 屏幕“油门 ▲”；刹车：↓ / S / “刹车 ▼”。','倒车：← / A / “倒车 ◀”；跳跃：空格 或“跳跃 ␣”。','跳一次能越过两个连排的路障锥；空中不能二段跳，落地后再按。','到检查站会停车出题，答对继续，答错扣分扣命。','生命 3 条，耗尽自动进入第 6 关。'],
+ keys:['油门：↑ / W / 屏幕“油门 ▲”；刹车：↓ / S / “刹车 ▼”。','倒车：← / A / “倒车 ◀”；跳跃：空格 或“跳跃 ␣”。','跳一次能越过两个连排的路障锥；空中不能二段跳，落地后再按。','到检查站会停车出题，答对继续，答错扣分扣命。','生命 3 条，耗尽自动进入第 6 关。','手册 2 次，每次 60 秒，列出本关每个任务该选哪颗星。'],
  score:'检查站答对 +15 分，光环答对 +8 分，答错 −6 分，撞路障 −8 分，冲线 +60 分。'
 },
 lv6:{
  how:'完全手动操控调度员：左右走、跳阶梯、顶问号砖块拿蘑菇、吃金币补子弹、开枪打怪兽。',
- keys:['← / A 后退，→ / D 前进；松手就停，不按键不会自己走。','空格 / ↑ 跳跃，空中还能再跳 2 次（共 3 段），够高处金币。','J / K 开枪，先捡 🔫 或吃金币攒子弹。','金币 +2 分并 +1 子弹；顶砖块 +5 分掉蘑菇，蘑菇 +5 分 +3 子弹。','撞到障碍或怪兽要答题：答对 +12 分，答错 −8 分且生命 −1。'],
+ keys:['← / A 后退，→ / D 前进；松手就停，不按键不会自己走。','空格 / ↑ 跳跃，空中还能再跳 2 次（共 3 段），够高处金币。','J / K 开枪，先捡 🔫 或吃金币攒子弹。','金币 +2 分并 +1 子弹；顶砖块 +5 分掉蘑菇，蘑菇 +5 分 +3 子弹。','撞到障碍或怪兽要答题：答对 +12 分，答错 −8 分且生命 −1。','手册 2 次，每次 45 秒，含终点 Boss 三问的答案。'],
  score:'金币 +2 分，顶砖 +5 分，蘑菇 +5 分，答对 +12 分，答错 −8 分，通关 +80 分，Boss 每问 +20 分。'
 }
 };
@@ -1306,10 +1605,11 @@ function renderHome(){
   if(__ht)__ht.textContent=__doneN+' / '+LEVELS.length;
   paintScore();
   const grid=$('#levelGrid');grid.innerHTML='';
+  const nextIdx=LEVELS.findIndex((l,i)=>unlocked(i)&&!S.done[l.id]);
   LEVELS.forEach((l,i)=>{
     const d=document.createElement('div');
-    d.className='lvcard'+(unlocked(i)?'':' locked');
-    d.innerHTML='<div class="no">LEVEL '+l.no+'</div><div class="tt">'+l.name+'</div><div class="ds">'+l.desc+'</div>'+
+    d.className='lvcard'+(unlocked(i)?'':' locked')+(i===nextIdx?' unlocked-now':'');
+    d.innerHTML='<div class="wm">'+l.no+'</div><div class="no">LEVEL '+l.no+'</div><div class="tt">'+l.name+'</div><div class="ds">'+l.desc+'</div>'+
       '<div class="ft"><span>'+l.sub+'</span><span class="rk">'+RANKS[l.rk]+'</span></div>'+
       (S.done[l.id]?'<div class="badge-done">已通关</div>':(unlocked(i)?'':'<div class="lock">🔒 先过上一关</div>'));
     d.onclick=()=>{
@@ -1341,6 +1641,170 @@ function showIntro(){
   });
 }
 
+
+/* ============================================================
+   v3：音效 · 剧情 · 关卡开场动画 · 背景星空
+   ============================================================ */
+const SFX=(function(){
+  let ctx=null, on=true;
+  try{ on=localStorage.getItem('orbit-sfx')!=='0'; }catch(e){}
+  function ac(){
+    if(!on)return null;
+    if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ ctx=null; } }
+    if(ctx&&ctx.state==='suspended'){ try{ctx.resume();}catch(e){} }
+    return ctx;
+  }
+  function beep(f0,f1,dur,type,vol){
+    const c=ac(); if(!c)return;
+    try{
+      const o=c.createOscillator(), g=c.createGain(), t=c.currentTime;
+      o.type=type||'sine';
+      o.frequency.setValueAtTime(f0,t);
+      if(f1&&f1!==f0) o.frequency.exponentialRampToValueAtTime(Math.max(40,f1),t+dur);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(vol||0.06,t+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t+dur+0.03);
+    }catch(e){}
+  }
+  return {
+    get on(){return on;},
+    toggle(){ on=!on; try{localStorage.setItem('orbit-sfx',on?'1':'0');}catch(e){} return on; },
+    go(){ beep(420,900,.16,'triangle',.06); setTimeout(()=>beep(700,1400,.2,'triangle',.05),100); },
+    good(){ beep(900,1300,.11,'sine',.06); },
+    bad(){ beep(230,120,.2,'sawtooth',.05); },
+    win(){ [0,120,240].forEach((d,i)=>setTimeout(()=>beep([660,880,1180][i],[880,1180,1580][i],.22,'triangle',.06),d)); },
+    tick(){ beep(1250,1250,.035,'square',.025); }
+  };
+})();
+
+const INTRO={
+ lv1:{tag:'认星',en:'STAR IDENTIFICATION DECK',
+  story:'数据大厅的星图屏突然全黑，桌上只剩一叠卫星卡。老周把卡推过来：“先把这些星认熟——名字都叫不上来，后面全是瞎猜。”',
+  rules:['两轮翻卡全部配对即通关','配错扣分并翻回，连续错 6 次结束','手册 2 次 · 每次 30 秒']},
+ lv2:{tag:'分档',en:'RESOLUTION SORTING LINE',
+  story:'分拣流水线卡住了。五只料箱按分辨率排队，卡片正从天而降——0.5 米和 16 米要是投错箱，下游的图就全废了。',
+  rules:['拖进亚米 / 米 / 十米 / 百米 / 千米五箱','按卡面载荷的最细分辨率归档','错 3 次生命耗尽，自动进下一关']},
+ lv3:{tag:'轨道',en:'ORBIT & REVISIT LAB',
+  story:'任务单上写着“每 3 天一次”，可手上只有一颗星。老周敲了敲桌子：“先算清幅宽、回归周期和侧摆，再谈能不能办到。”',
+  rules:['8 道题，答对 7 题通关','幅宽越大、组网越多，回来得越快','答错扣分扣命，看清单选还是多选']},
+ lv4:{tag:'波段',en:'SPECTRAL MATCHING',
+  story:'一条应急指令弹进来：“这片水域不对劲。”屏幕上只有波段和曲线，你得靠波段把它认出来——它到底是藻、是泥、还是油。',
+  rules:['左点波段，右点现象，连对锁绿','3 颗心，连错掉心并给出正确答案','一轮 6 组全对即通关，自动进第 5 关']},
+ lv5:{tag:'选星',en:'DATA SOURCE GRAND PRIX',
+  story:'天亮前要交数据源清单。赛车已经停在跑道上，六个检查站，每一站都要在几秒内挑对卫星——选错，车就打滑。',
+  rules:['踩油门才走，松手就停，空格跳路障','检查站答对继续，答错扣分扣命','3 条命，耗尽自动进第 6 关']},
+ lv6:{tag:'方案',en:'FINAL MISSION · PINGTIAN LAKE',
+  story:'平天湖的最终方案由你署名。穿过障碍区，躲开雾墙与巨石，到闸门前把三问答完，方案才算真正交出去。',
+  rules:['左右走、三段跳、捡金币补子弹','撞障碍或怪兽要答题，答错扣生命','终点 Boss 三问，答完才算通关']}
+};
+
+let introCb=null, introType=0;
+function showLevelIntro(id,onGo){
+  const d=INTRO[id], lv=LEVELS.find(l=>l.id===id);
+  const box=$('#intro');
+  if(!d||!lv||!box){ onGo&&onGo(); return; }
+  introCb=onGo;
+  $('#inMission').textContent='MISSION '+lv.no+' / 06';
+  $('#inTag').textContent=d.tag;
+  $('#inNo').textContent=lv.no;
+  $('#inTitle').textContent=lv.name;
+  $('#inEn').textContent=d.en;
+  $('#inRules').innerHTML=d.rules.map(r=>'<li>'+manEsc(r)+'</li>').join('');
+  const dots=$('#inDots');
+  if(dots&&!dots.children.length){ dots.innerHTML=LEVELS.map(l=>'<i>'+l.no+'</i>').join(''); }
+  if(dots){ Array.prototype.forEach.call(dots.children,(el,i)=>{ el.className=(LEVELS[i].id===id?'now':(S.done[LEVELS[i].id]?'done':'')); }); }
+  const st=$('#inStory');
+  st.textContent=''; st.style.visibility='hidden';
+  box.classList.remove('out'); box.classList.add('on');
+  box.setAttribute('aria-hidden','false');
+  clearInterval(introType);
+  let i=0;
+  setTimeout(()=>{ st.style.visibility=''; },260);
+  introType=setInterval(()=>{
+    i+=2; st.textContent=d.story.slice(0,i);
+    if(i>=d.story.length){ clearInterval(introType); introType=0; }
+  },16);
+  SFX.go();
+}
+function hideIntro(instant,then){
+  const box=$('#intro');
+  if(!box||!box.classList.contains('on')){ then&&then(); return; }
+  clearInterval(introType); introType=0;
+  if(instant){ box.classList.remove('on','out'); box.setAttribute('aria-hidden','true'); then&&then(); return; }
+  box.classList.add('out');
+  setTimeout(()=>{ box.classList.remove('on','out'); box.setAttribute('aria-hidden','true'); then&&then(); },420);
+}
+function bindIntro(){
+  const go=$('#inGo'), sk=$('#inSkip');
+  if(!go||!sk)return;
+  const fire=()=>{ const cb=introCb; introCb=null; hideIntro(false,()=>{ if(cb)cb(); }); };
+  go.onclick=fire; sk.onclick=fire;
+  document.addEventListener('keydown',e=>{
+    const box=$('#intro');
+    if(!box||!box.classList.contains('on'))return;
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); fire(); }
+    else if(e.key==='Escape'){ e.preventDefault(); fire(); }
+  },true);
+}
+
+/* ---------- 背景星空 ---------- */
+function startBgFx(){
+  const cv=$('#bgfx'); if(!cv||!cv.getContext)return;
+  const g=cv.getContext('2d');
+  let W=0,H=0,DPR=1,stars=[],comet=null,acc=0,last=0;
+  function size(){
+    DPR=Math.min(1.5,window.devicePixelRatio||1);
+    W=cv.width=Math.floor(window.innerWidth*DPR);
+    H=cv.height=Math.floor(window.innerHeight*DPR);
+    cv.style.width=window.innerWidth+'px'; cv.style.height=window.innerHeight+'px';
+    const n=Math.min(200,Math.round(window.innerWidth*window.innerHeight/11000));
+    stars=[];
+    for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.2+.4)*DPR,p:Math.random()*6.28,s:(.1+Math.random()*.45)*DPR});
+  }
+  function frame(t){
+    requestAnimationFrame(frame);
+    if(document.hidden)return;
+    const dt=Math.min(60,t-last||16); last=t;
+    acc+=dt; if(acc<34)return; acc=0;
+    g.clearRect(0,0,W,H);
+    for(let i=0;i<stars.length;i++){
+      const s=stars[i];
+      s.p+=dt*.002;
+      const a=.22+.5*(.5+.5*Math.sin(s.p));
+      g.fillStyle='rgba(195,232,255,'+a.toFixed(2)+')';
+      g.fillRect(s.x,s.y,s.r,s.r);
+      s.x-=s.s*dt/16;
+      if(s.x<-4)s.x=W+4;
+    }
+    if(!comet&&Math.random()<.006)comet={x:W*(.55+Math.random()*.45),y:-30,l:0,v:(5+Math.random()*4)*DPR};
+    if(comet){
+      comet.x-=comet.v*2.2; comet.y+=comet.v; comet.l+=comet.v*2.2;
+      const gr=g.createLinearGradient(comet.x,comet.y,comet.x+comet.l,comet.y-comet.l*.55);
+      gr.addColorStop(0,'rgba(215,246,255,.85)'); gr.addColorStop(1,'rgba(215,246,255,0)');
+      g.strokeStyle=gr; g.lineWidth=1.7*DPR; g.lineCap='round';
+      g.beginPath(); g.moveTo(comet.x,comet.y); g.lineTo(comet.x+comet.l,comet.y-comet.l*.55); g.stroke();
+      if(comet.y>H+60||comet.x<-260)comet=null;
+    }
+  }
+  size(); window.addEventListener('resize',size);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- 卡片 3D 倾斜 ---------- */
+document.addEventListener('mousemove',function(e){
+  const el=e.target&&e.target.closest?e.target.closest('.lvcard'):null;
+  if(!el)return;
+  const r=el.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+  el.style.transform='perspective(760px) rotateY('+(px*8).toFixed(2)+'deg) rotateX('+(-py*8).toFixed(2)+'deg) translateY(-4px)';
+});
+document.addEventListener('mouseout',function(e){
+  const el=e.target&&e.target.closest?e.target.closest('.lvcard'):null;
+  if(el)el.style.transform='';
+});
+
 /* ---------------- 导航 ---------------- */
 let currentLevel=null;
 const LEVEL_MODULE={lv1:'L1',lv2:'L2',lv3:'L3',lv4:'L4',lv5:'L5',lv6:'L6'};
@@ -1353,24 +1817,31 @@ function stopOtherLevels(exceptId){
   });
   const tb=$('#toasts');if(tb)tb.innerHTML='';
 }
-function goLevel(id){
+function goLevel(id,noIntro){
   stopOtherLevels(id);
   if(modalOpen())closeModal();
   $$('.screen').forEach(s=>s.classList.remove('active'));
   const sc=$('#'+id);if(!sc)return;
   sc.classList.add('active');
   currentLevel=id;
+  document.body.dataset.lv=id;
   sc.scrollTop=0;
   window.scrollTo(0,0);
-  if(id==='lv1'&&window.L1) L1.start();
-  if(id==='lv2'&&window.L2) L2.start();
-  if(id==='lv3'&&window.L3) L3.start();
-  if(id==='lv4'&&window.L4) L4.start();
-  if(id==='lv5'&&window.L5) L5.start();
-  if(id==='lv6'&&window.L6) L6.start();
-  if(TUT[id])showTutorial(id);
+  const begin=()=>{
+    if(currentLevel!==id)return;
+    if(id==='lv1'&&window.L1) L1.start();
+    if(id==='lv2'&&window.L2) L2.start();
+    if(id==='lv3'&&window.L3) L3.start();
+    if(id==='lv4'&&window.L4) L4.start();
+    if(id==='lv5'&&window.L5) L5.start();
+    if(id==='lv6'&&window.L6) L6.start();
+  };
+  if(!noIntro&&INTRO[id]){ showLevelIntro(id,begin); } else { begin(); }
 }
 function goHome(){
+  hideIntro(true);
+  introCb=null;
+  document.body.dataset.lv='home';
   stopOtherLevels(null);
   if(RUN.active)finishRun(false);
   $$('.screen').forEach(s=>s.classList.remove('active'));
@@ -1387,6 +1858,7 @@ function completeLevel(id,rank){
     save();
   }
   const rec=finishRun(true);
+  if(first){try{SFX.win();}catch(e){}} try{celebrate(90);}catch(e3){} try{stageClear(lv);}catch(e4){}
   if(first){toast('🏅 通关：'+lv.name+'　段位晋升「'+RANKS[S.rank]+'」','gold');}
   else{toast('✓ 再次通关：'+lv.name,'good');}
   renderHome();
@@ -2699,20 +3171,11 @@ const L5=(function(){
   }
 
   /* ---------- 道具 ---------- */
-  const MANUAL5='<table class="manualtable"><thead><tr><th>任务</th><th>主选</th><th>关键理由</th></tr></thead><tbody>'+
-    '<tr><td>蓝藻高频</td><td>HY-1C</td><td>每日水色，叶绿素/藻蓝蛋白</td></tr>'+
-    '<tr><td>热岛</td><td>Landsat TIRS、SDGSAT-1</td><td>100 m / 30 m 热红外</td></tr>'+
-    '<tr><td>作物胁迫</td><td>GF-6、Sentinel-2</td><td>红边波段</td></tr>'+
-    '<tr><td>洪涝</td><td>GF-3、Sentinel-1</td><td>C 波段 SAR 穿云</td></tr>'+
-    '<tr><td>宽幅普查</td><td>GF-1 WFV</td><td>800 km、16 m、免费</td></tr>'+
-    '<tr><td>形变</td><td>LT-1、Sentinel-1</td><td>InSAR 毫米级</td></tr>'+
-    '<tr><td>台风</td><td>FY-4A</td><td>静止 15 分钟全盘</td></tr>'+
-    '<tr><td>1:1 万 DEM</td><td>GF-7</td><td>0.65 m 双线阵</td></tr>'+
-    '</tbody></table>';
+  const MANUAL5=manualFromPool(L5_POOL,'任务情境','该选的卫星','判断依据');
   manualBtn.onclick=()=>{
     if(!st||st.finished||paused)return;
     paused=true;
-    const ok=manualSheet('lv5',MANUAL5,()=>{if(!st.finished){paused=false;last=0;resume();}});
+    const ok=manualSheet('lv5',MANUAL5,()=>{if(!st.finished){paused=false;last=0;resume();}},60);
     if(!ok)paused=false;
   };
   hintBtn.onclick=()=>{
@@ -3514,18 +3977,13 @@ const L6=(function(){
   }
 
   /* ---------- 道具 ---------- */
-  const MANUAL6='<table class="manualtable"><thead><tr><th>任务特征</th><th>组合思路</th></tr></thead><tbody>'+
-    '<tr><td>高频 + 细节</td><td>静止/水色星 + 10 m 多光谱</td></tr>'+
-    '<tr><td>晴空细节 + 阴雨应急</td><td>亚米光学 + C 波段 SAR</td></tr>'+
-    '<tr><td>长时序 + 近期</td><td>Landsat 系列 + 商业亚米</td></tr>'+
-    '<tr><td>形变 + 解译</td><td>L-SAR InSAR + 亚米光学</td></tr>'+
-    '<tr><td>热 + 光</td><td>SDGSAT-1 热红外 + 微光</td></tr>'+
-    '<tr><td>宽幅普查</td><td>GF-1 WFV 800 km</td></tr>'+
-    '</tbody></table>';
+  const MANUAL6=manualFromPool(L6_POOL,'任务特征','该选的卫星组合','判断依据')+
+    '<div class="manSec">终点 Boss · 平天湖方案三问</div>'+
+    manualFromPool(L6_BOSS.qs,'Boss 三问','正确答案','判断依据');
   manualBtn.onclick=()=>{
     if(!st||st.over||st.boss.done||st.finished)return;
     paused=true;
-    const ok=manualSheet('lv6',MANUAL6,()=>{if(st&&!st.over&&!st.boss.done){paused=false;last=0;resume();}});
+    const ok=manualSheet('lv6',MANUAL6,()=>{if(st&&!st.over&&!st.boss.done){paused=false;last=0;resume();}},45);
     if(!ok)paused=false;
   };
   hintBtn.onclick=()=>{
@@ -3678,6 +4136,10 @@ function welcome(){
   });
 }
 
+bindIntro();
+startBgFx();
+document.body.dataset.lv='home';
+
 let __jump='';
 try{__jump=(new URLSearchParams(location.search).get('lv')||'');}catch(e){}
 
@@ -3686,6 +4148,7 @@ bootMeta();
 const __bs=$('#bootStart'),__bc=$('#bootCont');
 if(__bs)__bs.onclick=()=>{bootHide(()=>{ if(S.wrong.length)startReview(); else if(S.plays<=1)welcome(); });};
 if(__bc)__bc.onclick=()=>{bootHide(()=>{ if(S.wrong.length)startReview(); });};
+(function(){const b=$('#btnSfx');if(!b)return;const paint=()=>{b.textContent=SFX.on?'🔊':'🔇';b.style.opacity=SFX.on?'1':'.55';};paint();b.onclick=()=>{SFX.toggle();paint();if(SFX.on)SFX.tick();};})();
 setTimeout(()=>{
   startBootFx();
   if(/^[1-6]$/.test(__jump)){
