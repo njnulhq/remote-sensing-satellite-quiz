@@ -344,9 +344,112 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
   .face.back .dt{font-size:9px}
   .top-actions .btn{padding:6px 9px;font-size:12px}
 }
+/* ================= v2 追加样式：启动屏 / 首页视觉 / 卡片副标 / 生命值 ================= */
+.btn.big{font-size:clamp(15px,1.5vw,19px);padding:14px 34px;border-radius:14px;letter-spacing:1px}
+.btn.primary.big{box-shadow:0 0 0 1px rgba(53,224,209,.5),0 12px 34px rgba(53,224,209,.28),inset 0 1px 0 rgba(255,255,255,.3);animation:btnPulse 2.6s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 1px rgba(53,224,209,.5),0 12px 34px rgba(53,224,209,.22),inset 0 1px 0 rgba(255,255,255,.3)}50%{box-shadow:0 0 0 1px rgba(53,224,209,.85),0 14px 46px rgba(53,224,209,.45),inset 0 1px 0 rgba(255,255,255,.3)}}
+
+/* ---------- 启动屏 ---------- */
+#boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 6%,#0c2b4c 0%,#061527 42%,#02060d 100%);
+  transition:opacity .7s ease,transform .7s ease}
+#boot.out{opacity:0;transform:scale(1.07);pointer-events:none}
+#boot::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(190,230,255,.045) 0 1px,transparent 1px 3px),
+  radial-gradient(100% 80% at 50% 50%,transparent 45%,rgba(0,0,0,.55) 100%)}
+#bootCv{position:absolute;inset:0;width:100%;height:100%}
+.bootGlow{position:absolute;width:78vmin;height:78vmin;border-radius:50%;filter:blur(70px);pointer-events:none;
+  background:radial-gradient(circle,rgba(53,224,209,.30),rgba(74,158,255,.12) 45%,transparent 68%);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.9);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+.bootEarth{position:absolute;left:50%;bottom:-80vmin;width:172vmin;height:172vmin;margin-left:-86vmin;border-radius:50%;
+  background:radial-gradient(circle at 50% 12%,#2a86c4 0%,#12557f 14%,#0a2d47 34%,#051524 58%,#02060d 100%);
+  box-shadow:0 -10px 70px rgba(53,224,209,.34),inset 0 10px 50px rgba(150,230,255,.34);opacity:.72;pointer-events:none}
+.bootRing{position:absolute;left:50%;top:50%;width:104vmin;height:104vmin;margin:-52vmin 0 0 -52vmin;border-radius:50%;
+  border:1px solid rgba(53,224,209,.30);box-shadow:inset 0 0 60px rgba(53,224,209,.10);pointer-events:none}
+.bootRing.r1{animation:orbit 26s linear infinite}
+.bootRing.r2{width:76vmin;height:76vmin;margin:-38vmin 0 0 -38vmin;border-color:rgba(74,158,255,.30);border-style:dashed;animation:orbit 17s linear infinite reverse}
+.bootRing i{position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#bff7ff;box-shadow:0 0 14px 3px rgba(53,224,209,.9)}
+.bootRing.r2 i{background:#cfe0ff;box-shadow:0 0 12px 3px rgba(74,158,255,.9)}
+@keyframes orbit{from{transform:rotate(-16deg) rotateZ(0)}to{transform:rotate(-16deg) rotateZ(360deg)}}
+.bootInner{position:relative;z-index:3;text-align:center;padding:26px 20px;max-width:min(880px,92vw)}
+.bootTag{display:inline-block;font-size:11px;letter-spacing:3px;color:#9fd7e8;border:1px solid rgba(53,224,209,.35);
+  border-radius:999px;padding:5px 14px;background:rgba(9,32,52,.65);margin-bottom:16px}
+.bootTitle{font-size:clamp(46px,9.5vw,116px);line-height:.96;font-weight:900;letter-spacing:.06em;margin:0;
+  background:linear-gradient(180deg,#ffffff 0%,#bff4ff 38%,#35e0d1 72%,#4a9eff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(53,224,209,.45)) drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.bootEn{margin-top:10px;font-size:clamp(10px,1.2vw,14px);letter-spacing:.42em;color:#7fb6cf;font-weight:700}
+.bootSub{margin:20px auto 0;max-width:640px;font-size:clamp(12px,1.25vw,15px);line-height:1.9;color:#b9d7e8}
+.bootBtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.bootMeta{margin-top:22px;font-size:12.5px;color:#8fb8cd;letter-spacing:.5px}
+.bootTip{margin-top:8px;font-size:11.5px;color:#5f8299}
+.bootFooter{position:absolute;left:0;right:0;bottom:14px;z-index:3;text-align:center;font-size:11px;color:#4f7086;letter-spacing:1px}
+@media (max-width:560px){
+  .bootEn{letter-spacing:.22em}
+  .bootBtns .btn.big{padding:12px 22px;font-size:14px}
+  .bootMeta,.bootTip{display:none}
+  .bootFooter{font-size:10px}
+}
+
+/* ---------- 首页视觉增强 ---------- */
+#home .hero{display:block}
+#home .stats{margin-top:20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1060px}
+#home .stat{padding:12px 14px;text-align:left}
+#home .stat b{display:block;font-size:clamp(18px,2vw,26px)}
+@media (max-width:900px){#home .stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){#home .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero{position:relative}
+.heroKicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:2.5px;color:#7fd8e8;
+  border:1px solid rgba(53,224,209,.3);border-radius:999px;padding:4px 12px;margin-bottom:10px;background:rgba(9,32,52,.5)}
+.heroKicker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+#home .h1{background:linear-gradient(92deg,#ffffff 0%,#cdf6ff 40%,#7fe9dd 75%,#7fb6ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(53,224,209,.22))}
+.heroBar{display:flex;align-items:center;gap:10px;margin-top:14px;max-width:460px}
+.heroBar .hbLabel{font-size:11.5px;color:#8fb8cd;white-space:nowrap}
+.heroBar .hbTrack{flex:1;height:7px;border-radius:999px;background:rgba(74,158,255,.16);overflow:hidden;border:1px solid rgba(74,158,255,.22)}
+.heroBar .hbTrack i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 14px rgba(53,224,209,.7);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.heroBar .hbVal{font-size:11.5px;color:#cfe6f5;font-weight:800;white-space:nowrap}
+.lvcard{position:relative;overflow:hidden}
+.lvcard::before{content:'';position:absolute;top:-60%;left:-70%;width:45%;height:220%;transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent,rgba(140,230,255,.16),transparent);transition:left .55s ease;pointer-events:none}
+.lvcard:hover::before{left:130%}
+.lvcard .no{letter-spacing:2px}
+.lvcard:not(.locked):hover .no{color:var(--cyan)}
+
+/* ---------- 第 2 关卡片：名称 + 载荷 ---------- */
+.fallcard{padding:7px 9px;min-width:126px;max-width:164px}
+.fallcard b{display:block;font-size:clamp(11.5px,.95vw,13.5px);line-height:1.25;font-weight:800;color:#eaf6ff}
+.fallcard i{display:block;font-style:normal;font-size:10px;line-height:1.3;margin-top:2px;color:#8fb8cd;font-weight:500}
+
+/* ---------- 第 4 关：生命值 ---------- */
+#lv4 .heart{letter-spacing:1px;font-size:14px}
+.l4hintbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tagchip{font-size:11px;color:#9fd7e8;border:1px solid rgba(53,224,209,.28);border-radius:999px;padding:3px 10px;background:rgba(9,32,52,.5)}
 </style>
 </head>
 <body>
+<div id="boot">
+  <canvas id="bootCv"></canvas>
+  <div class="bootGlow"></div>
+  <div class="bootEarth"></div>
+  <div class="bootRing r1"><i></i></div>
+  <div class="bootRing r2"><i></i></div>
+  <div class="bootInner">
+    <div class="bootTag">池州学院 · 航空航天遥感数据获取</div>
+    <h1 class="bootTitle">轨道课堂</h1>
+    <div class="bootEn">ORBITAL CLASSROOM</div>
+    <p class="bootSub">六关闯到底：认星 → 分档 → 懂轨道 → 读波段 → 会选星 → 出方案<br>题库每局随机，答错进复习舱，进度自动存在本机</p>
+    <div class="bootBtns">
+      <button class="btn primary big" id="bootStart">▶ 开始闯关</button>
+      <button class="btn big ghost" id="bootCont">继续上次进度</button>
+    </div>
+    <div class="bootMeta" id="bootMeta">见习观察员 · 已通关 0/6 · 累计 0 分</div>
+    <div class="bootTip">操作：按住卡片拖进箱子 · ← → 走动 · 空格跳跃 · J 开枪</div>
+  </div>
+  <div class="bootFooter">v2.0 · 离线单文件 · 双击即用</div>
+</div>
 <div id="app">
   <header class="topbar">
     <div class="brand"><div class="logo"><span>🛰</span></div>轨道课堂 · 遥感卫星闯关</div>
@@ -366,9 +469,15 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
     <section class="screen active" id="home">
       <div class="wrap">
         <div class="hero">
-          <div>
+          <div class="heroMain">
+            <div class="heroKicker">LEVEL 01—06 · 六关闯到底</div>
             <div class="h1">从一颗卫星，到一套方案</div>
-            <p class="sub">六关闯到底：认星 → 分档 → 懂轨道 → 读波段 → 会选星 → 能出方案。题库每局随机，错了进复习舱，段位随通关晋升。</p>
+            <p class="sub">认星 → 分档 → 懂轨道 → 读波段 → 会选星 → 出方案。题库每局随机，答错自动进复习舱，段位随通关晋升。</p>
+            <div class="heroBar">
+              <span class="hbLabel">轨道进度</span>
+              <div class="hbTrack"><i id="heroProg"></i></div>
+              <span class="hbVal" id="heroProgTxt">0 / 6</span>
+            </div>
           </div>
           <div class="stats">
             <div class="stat"><b id="stTotal">0</b><span>累计总分</span></div>
@@ -478,7 +587,7 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
           <div id="bins"></div>
         </div>
         <div class="l1bar" style="margin-top:10px">
-          <span class="sub">按住卫星卡，拖到对应的分辨率箱子里。拖错扣 1 点生命；卡片掉出屏幕不算答错，会重新出现。</span>
+          <span class="sub">按住卫星卡，拖到对应的分辨率箱子里。按卡面写的那台载荷、取它<b>最细</b>的分辨率归档（GF-1 PMS 2 m 是米级，GF-1 WFV 16 m 是十米级）；拖错扣 1 点生命。</span>
           <button class="btn small" id="l2manual">📖 查阅手册 ×1</button>
         </div>
       </div>
@@ -502,11 +611,11 @@ main{flex:1 1 auto;position:relative;overflow:hidden}
         <div class="lvhead">
           <button class="back" data-home>← 返回</button>
           <div class="lvtitle">第 4 关 · 波段效应连连看</div>
-          <div class="hudline" style="margin-left:auto"><span>本轮 <b id="l4done">0</b>/6</span><span class="heart" id="l4streak">连续 0/2</span></div>
+          <div class="hudline" style="margin-left:auto"><span>本轮 <b id="l4done">0</b>/6</span><span class="heart" id="l4streak">❤❤❤</span></div>
         </div>
         <div id="linkBoard"><svg id="linkSvg"></svg><div class="col" id="colL"></div><div class="col" id="colR"></div></div>
         <div class="l4foot">
-          <span class="sub">点左边波段，再点右边现象，连对锁绿；连错自动弹回并给出解析。</span>
+          <span class="sub">点左边波段，再点右边现象，连对锁绿；连错弹回并显示正确答案。3 点生命，一轮 6 组连对即通关。</span>
           <button class="btn small" id="l4manual">📖 查阅手册 ×1</button>
         </div>
       </div>
@@ -651,49 +760,108 @@ const L2_TIERS=[
 {t:"百米级",r:"100 — 1000 m"},{t:"千米级",r:"≥ 1 km"}];
 
 const L2_POOL=[
-{n:"WorldView-3",tier:0,e:"0.31 m 全色商业卫星，短波红外可识别矿物。",c:0},
-{n:"GF-2 高分二号",tier:0,e:"0.8 m 全色、3.2 m 多光谱。国产成就：我国首颗民用亚米级光学卫星，打破国外亚米数据垄断。",c:1},
-{n:"GF-7 高分七号",tier:0,e:"0.65—0.8 m 全色立体。国产成就：国产亚米级 1:1 万立体测图卫星。",c:1},
-{n:"QuickBird",tier:0,e:"0.65 m 全色，早期商业亚米级代表。",c:0},
-{n:"GeoEye-1",tier:0,e:"0.41 m 全色商业卫星。",c:0},
-{n:"高景一号",tier:0,e:"0.5 m 商业光学。国产成就：国产商业亚米级星座，服务城市精细调查。",c:1},
-{n:"吉林一号",tier:0,e:"0.5—1 m 光学星座。国产成就：国产商业遥感星座，可视频成像。",c:1},
-{n:"Pléiades",tier:0,e:"0.5 m 全色，可获取立体像对。",c:0},
-{n:"SkySat",tier:0,e:"0.5 m 级商业小卫星，可拍短视频。",c:0},
-{n:"WorldView-2",tier:0,e:"0.46 m 全色，8 波段多光谱。",c:0},
-{n:"SPOT-6",tier:1,e:"1.5 m 全色商业卫星，宽幅推扫。",c:0},
-{n:"ZY-3 资源三号",tier:1,e:"2.1 m 全色立体。国产成就：国产 1:5 万立体测图卫星。",c:1},
-{n:"GF-1 PMS",tier:1,e:"2 m 全色、8 m 多光谱。国产成就：高分一号 2 m 分辨率普查。",c:1},
-{n:"PlanetScope",tier:1,e:"3 m 级小星座，可实现每日覆盖。",c:0},
-{n:"RapidEye",tier:1,e:"5 m 多光谱，5 星组网。",c:0},
-{n:"IKONOS",tier:1,e:"1 m 全色，第一颗商业亚米级卫星。",c:0},
-{n:"SPOT-5",tier:1,e:"2.5 m 全色（超模式），5 m 多光谱。",c:0},
-{n:"Sentinel-2 MSI",tier:2,e:"10 m 免费多光谱，13 波段含红边。",c:0},
-{n:"Landsat-8 OLI",tier:2,e:"30 m 经典陆地卫星，16 天重访。",c:0},
-{n:"GF-6 WFV",tier:2,e:"16 m 宽幅。国产成就：国产 16 m 含红边农业卫星。",c:1},
-{n:"HJ-2 CCD",tier:2,e:"16 m 环境减灾。国产成就：国产环境减灾业务星座。",c:1},
-{n:"GF-1 WFV",tier:2,e:"16 m 宽幅，四相机组合 800 km。国产成就：国产宽幅普查主力。",c:1},
-{n:"Sentinel-1 C-SAR",tier:2,e:"10 m 全天候雷达（IW 模式）。",c:0},
-{n:"GF-5 AHSI",tier:2,e:"30 m 高光谱，330 波段。国产成就：国产高光谱业务星。",c:1},
-{n:"ZY-1 02D",tier:2,e:"2 m/30 m，166 波段高光谱。国产成就：首颗业务化高光谱卫星。",c:1},
-{n:"Landsat-7 ETM+",tier:2,e:"15 m 全色、30 m 多光谱。",c:0},
-{n:"OLCI (Sentinel-3)",tier:3,e:"300 m 水色载荷，21 波段。",c:0},
-{n:"MERIS (Envisat)",tier:3,e:"300 m 历史水色载荷，2002—2012。",c:0},
-{n:"HY-1C CZI",tier:3,e:"50 m 海岸带成像。国产成就：国产 50 m 海岸带观测。",c:1},
-{n:"GF-4 高分四号",tier:3,e:"50 m 可见光、400 m 中波红外，静止轨道。国产成就：首颗静止轨道高分辨率光学卫星。",c:1},
-{n:"GOCI-II",tier:3,e:"250 m 静止水色，每小时一次。",c:0},
-{n:"MODIS",tier:4,e:"250—1000 m 多档，2330 km 超大幅宽。",c:0},
-{n:"AVHRR/3",tier:4,e:"1 km 长序列气象载荷。",c:0},
-{n:"FY-3D MERSI-II",tier:4,e:"250—1000 m。国产成就：国产 250 m 全球气象陆地观测。",c:1},
-{n:"FY-4A AGRI",tier:4,e:"500—4000 m 静止轨道。国产成就：国产新一代静止气象卫星。",c:1},
-{n:"Himawari AHI",tier:4,e:"0.5—2 km 静止气象，10 分钟全盘。",c:0},
-{n:"Sentinel-5P TROPOMI",tier:4,e:"3.5×7 km 痕量气体探测。",c:0}
+/* 亚米级：< 1 m */
+{n:"WorldView-3 全色",p:"WorldView-3 · 美国 Maxar",tier:0,e:"0.31 m 全色、1.24 m 多光谱，还带 8 个短波红外波段，是商业亚米级里波段最全的一颗。",c:0},
+{n:"WorldView-2 全色",p:"WorldView-2 · 美国",tier:0,e:"0.46 m 全色、1.8 m 多光谱，8 个多光谱波段，2009 年发射。",c:0},
+{n:"GeoEye-1 全色",p:"GeoEye-1 · 美国",tier:0,e:"0.41 m 全色、1.65 m 多光谱，早期商业高分辨率代表。",c:0},
+{n:"QuickBird 全色",p:"QuickBird · 美国",tier:0,e:"0.65 m 全色，2001 年发射，把商业影像带进亚米时代。",c:0},
+{n:"Pléiades 全色",p:"Pléiades-1A/1B · 法国",tier:0,e:"0.5 m 全色、2 m 多光谱，双星可同轨立体，每天可重访。",c:0},
+{n:"高景一号 全色",p:"高景一号 · 中国四维",tier:0,e:"0.5 m 全色、2 m 多光谱，国产商业亚米星座，4 星组网服务城市精细调查。",c:1},
+{n:"北京三号B 全色",p:"北京三号B · 中国",tier:0,e:"0.3 m 全色，国产商业卫星里分辨率最高的一档，敏捷成像能力强。",c:1},
+{n:"吉林一号高分03",p:"吉林一号高分03 · 长光卫星",tier:0,e:"0.75 m 全色，国产商业星座中数量最多的一支，具备视频成像能力。",c:1},
+{n:"SkySat 全色",p:"SkySat · 美国 Planet",tier:0,e:"0.5 m 全色，小卫星平台，可拍约 30 秒短视频。",c:0},
+{n:"GF-2 PMS 全色",p:"高分二号 · 中国",tier:0,e:"0.8 m 全色、3.2 m 多光谱。国产成就：我国首颗民用亚米级光学卫星，打破国外亚米数据垄断。",c:1},
+{n:"GF-7 双线阵 后视",p:"高分七号 · 中国",tier:0,e:"后视 0.65 m、正视 0.8 m 双线阵立体，专为 1:1 万立体测图设计。国产成就：亚米级立体测图自主可控。",c:1},
+{n:"TerraSAR-X 聚束",p:"TerraSAR-X · 德国",tier:0,e:"X 波段 SAR，聚束模式 0.25 m，是雷达商业星里的高分辨率代表。",c:0},
+{n:"Pléiades Neo 全色",p:"Pléiades Neo · 法国",tier:0,e:"0.3 m 全色、1.2 m 多光谱，法国新一代商业星座。",c:0},
+{n:"KOMPSAT-3 全色",p:"KOMPSAT-3 · 韩国",tier:0,e:"0.7 m 全色、2.8 m 多光谱。",c:0},
+
+/* 米级：1 m — 10 m */
+{n:"SPOT-6/7 全色",p:"SPOT-6/7 · 法国",tier:1,e:"1.5 m 全色、6 m 多光谱，60 km 幅宽，推扫成像。",c:0},
+{n:"ZY-3 正视",p:"资源三号 · 中国",tier:1,e:"正视 2.1 m、前后视 3.5 m，三线阵一次过境获取立体。国产成就：1:5 万立体测图卫星。",c:1},
+{n:"GF-1 PMS 全色",p:"高分一号 · 中国",tier:1,e:"PMS 相机全色 2 m、多光谱 8 m，幅宽 60 km。国产成就：高分专项首发星，2 m 普查主力。",c:1},
+{n:"GF-1 PMS 多光谱",p:"高分一号 · 中国",tier:1,e:"同一台 PMS 相机的多光谱通道 8 m。全色 2 m、多光谱 8 m，是因为多光谱把光分到 4 个波段，每波段能量少、像元只能做大。",c:1},
+{n:"GF-6 PMS 全色",p:"高分六号 · 中国",tier:1,e:"PMS 全色 2 m、多光谱 8 m，幅宽 90 km，与高分一号同型但视场更大。",c:1},
+{n:"GF-3 聚束",p:"高分三号 · 中国",tier:1,e:"C 波段 SAR，聚束模式 1 m。国产成就：我国首颗 1 m 级多极化民用 SAR。",c:1},
+{n:"RADARSAT-2 精细",p:"RADARSAT-2 · 加拿大",tier:1,e:"C 波段 SAR，精细模式 3 m，全极化能力成熟。",c:0},
+{n:"COSMO-SkyMed 聚束",p:"COSMO-SkyMed · 意大利",tier:1,e:"X 波段 SAR 星座，聚束 1 m，军事与灾害应急常用。",c:0},
+{n:"ALOS-2 聚束",p:"ALOS-2 · 日本",tier:1,e:"L 波段 SAR，聚束 3 m、扫描 100 m，穿透植被能力强。",c:0},
+{n:"CBERS-04 全色",p:"中巴地球资源卫星04星",tier:1,e:"全色 5 m、多光谱 10 m，中巴合作、数据免费开放。",c:0},
+{n:"ZY-1 02D 全色",p:"资源一号02D · 中国",tier:1,e:"全色 2.5 m、多光谱 10 m，另带 166 波段高光谱。国产成就：首颗业务化高光谱卫星。",c:1},
+{n:"RapidEye",p:"RapidEye · 德国",tier:1,e:"5 m 多光谱、5 星组网，红边波段是它的特色。",c:0},
+{n:"PlanetScope",p:"PlanetScope · 美国",tier:1,e:"3 m 级小卫星星座，靠数量实现每日全球覆盖。",c:0},
+{n:"SPOT-5 全色",p:"SPOT-5 · 法国",tier:1,e:"2.5 m 全色（超模式）、10 m 多光谱，2015 年退役。",c:0},
+{n:"资源一号02C 全色",p:"资源一号02C · 中国",tier:1,e:"全色 2.36 m、多光谱 10 m，国产资源卫星业务星。",c:1},
+{n:"IKONOS 全色",p:"IKONOS · 美国",tier:1,e:"标称 1 m 全色、4 m 多光谱，1999 年发射，商业高分辨率遥感的开端。",c:0},
+{n:"WorldView-3 多光谱",p:"WorldView-3 · 美国 Maxar",tier:1,e:"同一颗星的多光谱 1.24 m。记住：全色 0.31 m 与多光谱 1.24 m 是两个不同数字。",c:0},
+{n:"高景一号 多光谱",p:"高景一号 · 中国四维",tier:1,e:"2 m 多光谱，与 0.5 m 全色融合后可出 0.5 m 彩色产品。",c:1},
+{n:"GF-2 多光谱",p:"高分二号 · 中国",tier:1,e:"3.2 m 多光谱，与 0.8 m 全色融合得到 0.8 m 彩色影像。",c:1},
+
+/* 十米级：10 m — 100 m */
+{n:"Sentinel-2 MSI",p:"Sentinel-2A/B · 欧空局",tier:2,e:"10 m 可见光与近红外、20 m 红边与短波红外、60 m 大气校正波段，免费开放。",c:0},
+{n:"Landsat-8 OLI",p:"Landsat-8 · 美国",tier:2,e:"30 m 多光谱、15 m 全色，185 km 幅宽，16 天重访。",c:0},
+{n:"Landsat-9 OLI-2",p:"Landsat-9 · 美国",tier:2,e:"与 Landsat-8 同型，双星联合重访 8 天。",c:0},
+{n:"Landsat-7 ETM+ 全色",p:"Landsat-7 · 美国",tier:2,e:"全色 15 m、多光谱 30 m，2003 年扫描线故障后仍有大量历史数据。",c:0},
+{n:"GF-1 WFV",p:"高分一号 · 中国",tier:2,e:"WFV 宽幅相机 16 m，4 台拼接约 800 km 幅宽。国产成就：宽幅普查主力。",c:1},
+{n:"GF-6 WFV",p:"高分六号 · 中国",tier:2,e:"16 m 宽幅、8 波段含红边与黄波段，2 天重访。国产成就：农业遥感专用星。",c:1},
+{n:"HJ-2A/B CCD",p:"环境减灾二号 · 中国",tier:2,e:"16 m 宽幅、4 天重访，接替环境一号的业务星座。",c:1},
+{n:"GF-5 AHSI",p:"高分五号 · 中国",tier:2,e:"30 m、330 个连续波段的高光谱，可识别矿物与大气成分。国产成就：首颗陆地大气综合高光谱卫星。",c:1},
+{n:"ZY-1 02D 高光谱",p:"资源一号02D · 中国",tier:2,e:"30 m、166 波段，业务化高光谱测绘。",c:1},
+{n:"ASTER VNIR",p:"Terra ASTER · 美国/日本",tier:2,e:"可见光近红外 15 m、短波红外 30 m、热红外 90 m，按需成像。",c:0},
+{n:"EO-1 Hyperion",p:"EO-1 Hyperion · 美国",tier:2,e:"30 m、220 波段，高光谱遥感的试验星，2017 年退役。",c:0},
+{n:"HJ-1A CCD",p:"环境一号A · 中国",tier:2,e:"30 m 宽幅、4 天重访，我国环境减灾业务的开端。",c:1},
+{n:"GF-4 可见光",p:"高分四号 · 中国",tier:2,e:"静止轨道，可见光近红外 50 m、中波红外 400 m。国产成就：首颗静止轨道高分辨率光学卫星。",c:1},
+{n:"HY-1C CZI",p:"海洋一号C · 中国",tier:2,e:"海岸带成像仪 50 m，宽幅覆盖近海与湖泊。国产成就：国产海岸带观测主力。",c:1},
+{n:"珠海一号 OHS",p:"珠海一号 · 中国",tier:2,e:"10 m 高光谱、32 波段，商业高光谱星座。",c:1},
+{n:"SDGSAT-1 微光",p:"可持续发展科学卫星1号 · 中国",tier:2,e:"微光成像仪 10 m 全色、40 m 彩色，服务夜光与人类活动研究。",c:1},
+{n:"SDGSAT-1 热红外",p:"可持续发展科学卫星1号 · 中国",tier:2,e:"30 m 热红外，城市热环境研究的国产利器。",c:1},
+{n:"Sentinel-1 IW",p:"Sentinel-1A/B · 欧空局",tier:2,e:"C 波段 SAR，IW 模式 10 m、250 km 幅宽，免费开放。",c:0},
+{n:"Landsat-5 TM",p:"Landsat-5 · 美国",tier:2,e:"30 m 多光谱，1984—2013 年运行，是长时序研究的基础数据。",c:0},
+
+/* 百米级：100 m — 1000 m */
+{n:"MODIS",p:"Terra/Aqua MODIS · 美国",tier:3,e:"250 m（前两波段）、500 m、1000 m 三档，2330 km 超大幅宽，每天全球覆盖。",c:0},
+{n:"VIIRS 影像带",p:"Suomi NPP VIIRS · 美国",tier:3,e:"影像带 375 m、750 m，3000 km 幅宽，接续 MODIS 的每日观测。",c:0},
+{n:"FY-3D MERSI-II",p:"风云三号D · 中国",tier:3,e:"250 m 真彩色与 1000 m 红外通道。国产成就：国产全球气象陆地观测主力。",c:1},
+{n:"OLCI",p:"Sentinel-3 OLCI · 欧空局",tier:3,e:"300 m、21 波段水色载荷，1270 km 幅宽，1—2 天覆盖。",c:0},
+{n:"MERIS",p:"Envisat MERIS · 欧空局",tier:3,e:"300 m 水色载荷，2002—2012 年运行，历史水色数据宝库。",c:0},
+{n:"GOCI-II",p:"GOCI-II · 韩国",tier:3,e:"静止轨道 250 m 水色，每小时一次，盯住东海与黄海。",c:0},
+{n:"FY-4A AGRI",p:"风云四号A · 中国",tier:3,e:"可见光 500 m—1 km、红外 4 km，15 分钟全盘。国产成就：新一代静止气象卫星。",c:1},
+{n:"Himawari AHI",p:"Himawari-8/9 AHI · 日本",tier:3,e:"可见光 500 m、红外 2 km，10 分钟全盘，西太平洋台风监测主力。",c:0},
+{n:"Sentinel-3 SLSTR",p:"Sentinel-3 SLSTR · 欧空局",tier:3,e:"500 m 热红外与 1 km 通道，海温与火点监测。",c:0},
+{n:"MISR",p:"Terra MISR · 美国",tier:3,e:"275 m、9 个视角，专门看气溶胶与云的方向反射。",c:0},
+{n:"GF-3 扫描",p:"高分三号 · 中国",tier:3,e:"扫描模式 500 m、幅宽可达 650 km，用于大范围海况与洪涝。",c:1},
+{n:"ALOS-2 扫描",p:"ALOS-2 · 日本",tier:3,e:"宽幅扫描 100 m、350 km 幅宽，L 波段大范围观测。",c:0},
+{n:"珞珈一号 夜光",p:"珞珈一号01星 · 中国",tier:3,e:"130 m 夜光相机，国产夜光遥感科研星，用于社会经济研究。",c:1},
+
+/* 千米级：≥ 1 km */
+{n:"AVHRR/3",p:"NOAA AVHRR/3 · 美国",tier:4,e:"1 km 气象载荷，1980 年代以来的长序列，海温与植被大尺度监测。",c:0},
+{n:"SMAP 辐射计",p:"SMAP · 美国",tier:4,e:"被动微波辐射计，原始 40 km、增强产品 9 km，反演表层土壤水分与海表盐度。",c:0},
+{n:"SMOS",p:"SMOS · 欧空局",tier:4,e:"L 波段干涉辐射计，35—50 km，全球土壤水分与海盐。",c:0},
+{n:"GOSAT TANSO",p:"GOSAT · 日本",tier:4,e:"10 km 级傅里叶光谱仪，专门测二氧化碳与甲烷柱浓度。",c:0},
+{n:"OCO-2",p:"OCO-2 · 美国",tier:4,e:"1.3×2.3 km 窄幅、高精度 CO₂ 柱浓度，碳循环研究专用。",c:0},
+{n:"TROPOMI",p:"Sentinel-5P TROPOMI · 欧空局",tier:4,e:"3.5×7 km 痕量气体探测，NO₂、SO₂、甲烷、臭氧每日全球覆盖。",c:0},
+{n:"CloudSat CPR",p:"CloudSat · 美国",tier:4,e:"94 GHz 云廓线雷达，沿轨 1.4 km、跨轨 1.7 km，看云的垂直结构。",c:0}
 ];
 
 /* ============================================================
    数据 · 第 3 关：轨道与重访（30 题，单选）
    ============================================================ */
 const L3_POOL=[
+{q:"高分一号 PMS 全色 2 m、多光谱 8 m，同一台相机为什么有两个分辨率？",o:["多光谱探测器坏了","多光谱把光分到 4 个波段，每波段能量少、像元只能做大","全色是后期插值出来的","多光谱在另一颗卫星上"],a:1,e:"全色通道接收整个可见光宽波段，能量足、像元可做小；多光谱要把能量分给蓝绿红近红外 4 个通道，单通道信噪比下降，只能增大像元。所以同一台相机全色 2 m、多光谱 8 m。",cn:1},
+{q:"Sentinel-2 同时有 10 m、20 m、60 m 三种分辨率，主要原因是？",o:["不同波段用途不同，按任务分配分辨率","卫星有三种相机","数据压缩造成","地面站处理能力不足"],a:0,e:"可见光与近红外 10 m 服务植被、水体细节；红边与短波红外 20 m 服务胁迫与云雪；60 m 的三个大气校正波段空间变化平缓，粗一点足够，还能省数据量。"},
+{q:"为什么 Sentinel-2 的大气校正波段只做 60 m，不做 10 m？",o:["大气在空间上变化平缓，粗分辨率足够","探测器做不小","为了省电","波段太少"],a:0,e:"气溶胶、水汽在几公里尺度上才明显变化，60 m 完全够用；把数据量留给真正需要细节的可见光与红边波段，是典型的“按用途分配分辨率”。"},
+{q:"Landsat-8 的 OLI 是 30 m，同一颗星上的 TIRS 热红外只有 100 m，根本原因是？",o:["热红外探测器工艺落后","长波热辐射能量弱，像元必须做大才能收集足够能量","热红外不需要高分辨率","TIRS 是备用载荷"],a:1,e:"热红外接收的是地物自身发射的长波辐射，能量比反射太阳光弱得多；像元做大才能积累足够信号、压低噪声。这是物理限制，不是工艺问题。"},
+{q:"同一颗 SAR 卫星，聚束（Spotlight）模式分辨率最高但幅宽最小，为什么？",o:["聚束时波束长时间照住同一小块区域，合成孔径更长","聚束用了更多颗卫星","聚束提高了轨道高度","聚束降低了发射功率"],a:0,e:"方位向分辨率取决于合成孔径长度。聚束让波束一直盯着同一块地，等效孔径变长、方位分辨率提高；代价是照射范围只能很小。"},
+{q:"ScanSAR 模式幅宽很大、分辨率却变粗，原因是？",o:["把成像时间分给多个子条带，每个子条带的合成孔径时间变短","扫描时卫星飞得更快","扫描降低了频率","扫描丢掉了回波"],a:0,e:"ScanSAR 把有限的观测时间轮流分配给若干子条带，每个子条带能积累的孔径时间缩短，方位分辨率下降，换来几百公里幅宽。"},
+{q:"用 InSAR 测滑坡形变，为什么两次成像的时间间隔不能太长？",o:["时间长了轨道会变","地表植被、耕作、冰雪变化会造成失相干","时间长了卫星会坏","间隔长了分辨率变高"],a:1,e:"InSAR 靠两次回波的相位差。间隔越长，地表覆盖变化越大，两次散射特性对不上（失相干），相位就不再可信。所以形变监测常用 12 天、6 天甚至更短的重复周期。"},
+{q:"同样是 SAR，为什么 C 波段在植被区比 L 波段更容易失相干？",o:["C 波段波长短，散射主要来自枝叶，随风和生长变化大","C 波段穿透太深","C 波段不能干涉","C 波段分辨率太低"],a:0,e:"L 波段波长约 24 cm，能穿透冠层打到树干和地表，散射中心稳定；C 波段约 5.6 cm，主要与枝叶作用，枝叶一动相位就变，时间长了容易失相干。这就是陆地探测一号选 L 波段的原因。"},
+{q:"灾害应急时，光学卫星可以侧摆缩短重访，为什么仍常常优先调 SAR？",o:["SAR 分辨率一定更高","侧摆受姿态机动、能源与成像计划限制，且阴雨云雾下光学仍然失效","SAR 数据免费","光学卫星不能侧摆"],a:1,e:"侧摆只能解决“哪天路过”的问题，解决不了“有云看不见”。灾害现场常伴随阴雨，SAR 全天候穿云，才是应急的底线保障。"},
+{q:"太阳同步轨道卫星为什么要求降交点地方时基本固定？",o:["保证同一地区每次成像的太阳高度角相近，便于时间序列比较","为了让卫星省燃料","为了避开夜区","为了提高分辨率"],a:0,e:"地方时固定意味着光照方向、阴影长度、地表反射都接近，多期影像才可以直接比较。若地方时漂移，同一地物的亮度变化会混进“光照差异”，长时序分析就不可靠。"},
+{q:"为什么赤道附近比高纬地区更难获得高频光学覆盖？",o:["赤道云少","相邻轨道在赤道处间隔最大，轨道缝隙最宽","赤道卫星飞得慢","赤道没有地面站"],a:1,e:"卫星轨道向两极汇聚，纬度越高相邻轨道越靠近、重叠越多；赤道处相邻轨道间隔最大，同样幅宽的相机留下的缝隙最宽，所以要靠多星组网或多日累积。"},
+{q:"一颗卫星幅宽 800 km，赤道处相邻轨道间隔约 2800 km，单日能覆盖全球吗？",o:["能，幅宽足够","不能，轨道之间仍留有空隙，需要多日或多星补齐","能，靠侧摆就行","不能，因为分辨率太低"],a:1,e:"单轨只扫过一条 800 km 的带，赤道相邻轨道间隔约 2800 km，一天下来仍有大量空隙。全球无缝隙覆盖要靠多日累积、多星组网或更大幅宽。"},
+{q:"高分四号在静止轨道、可见光 50 m，为什么不能替代高分二号做城市违建巡查？",o:["50 m 像元分辨不出单体建筑，且静止轨道覆盖与几何条件受限","高分四号没有可见光","高分四号数据要收费","高分四号只能夜间成像"],a:0,e:"一栋楼通常几十米，50 m 像元会把几栋楼混成一个像元。违建巡查要 0.8 m 甚至 0.5 m 的亚米影像；静止轨道的优势是“盯得久”，不是“看得细”。",cn:1},
+{q:"SAR 侧视成像，山区为什么会出现叠掩（layover）？",o:["山坡太亮","前坡坡度大时，山顶回波先于山脚到达，几何上被压缩重叠","雷达波被地面吸收","卫星姿态不稳"],a:1,e:"雷达是斜距成像：离卫星近的目标先回波。陡峭前坡上，山顶比山脚更近，回波先到，成像时被“压”到山脚前面，形成叠掩；后坡则可能出现阴影。",cn:0},
+{q:"高光谱卫星幅宽通常很窄（如 60—100 km），主要限制是？",o:["波段多、数据率极高，探测器与数传带宽有限","轨道高度太低","不需要大范围","光谱仪不能做大"],a:0,e:"几百个波段同时成像，数据率是普通多光谱的几十倍，探测器规模、星上存储与下行带宽都受限，只能在幅宽上妥协。这也是高光谱常与宽幅多光谱配合使用的原因。"},
 {q:"Sentinel-2A 单星重访 10 天，A+B 双星组网之后重访变成？",o:["20 天","5 天","10 天不变","1 天"],a:1,e:"两颗卫星相位互补，同一区域被两次覆盖，重访减半。"},
 {q:"GOCI-II 可以做到 1 小时观测一次东海海域，核心原因？",o:["幅宽特别大","卫星飞得快","静止 GEO 轨道","卫星数量多"],a:2,e:"静止轨道相对地面不动，可高频持续凝视同一区域，用扫描间隔而不是重访描述。"},
 {q:"MODIS 为什么几乎可以做到全球每天覆盖一次？",o:["分辨率很高","2330 km 超大幅宽","静止轨道","多颗卫星组网"],a:1,e:"幅宽极大，单星一条轨道就能扫过很宽的地带，一天即可全球覆盖。"},
@@ -730,6 +898,14 @@ const L3_POOL=[
    数据 · 第 4 关：波段连连看（22 组）
    ============================================================ */
 const L4_POOL=[
+{l:"黄波段 0.59—0.63 μm",r:"浑浊水体与沿岸悬浮泥沙",e:"黄光对悬浮泥沙浓度敏感，又能部分穿透水体。高分六号专门设置黄波段，服务内陆浑浊水体与近岸泥沙监测。"},
+{l:"海岸蓝 0.40—0.45 μm",r:"浅海、浑浊水体与大气校正",e:"比常规蓝光更短，水体衰减更小，能看更浅的水下地形；同时对气溶胶敏感，Landsat-8 新增该波段用于海岸带与大气校正。"},
+{l:"全色 0.45—0.90 μm 宽波段",r:"提高几何分辨率、与多光谱融合",e:"全色通道接收整个可见光宽波段，能量足、像元可以做得更小；与多光谱融合后得到高分辨率彩色影像，是 0.5 m、0.3 m 产品的主要生产方式。"},
+{l:"甲烷 1.65 μm",r:"甲烷柱浓度与排放源排查",e:"甲烷在该波段有特征吸收，通过反演吸收深度得到柱浓度。Sentinel-5P、GOSAT 都用它监测油气田、煤矿与湿地的甲烷排放。"},
+{l:"CO₂ 1.6 / 2.0 μm",r:"二氧化碳柱浓度与碳源汇",e:"二氧化碳在 1.6 与 2.0 μm 附近有吸收带，配合氧气 A 带可反演柱浓度。OCO-2、GOSAT 是碳循环研究的专用载荷。"},
+{l:"P 波段 SAR（约 70 cm）",r:"森林生物量与地下探测",e:"P 波段波长最长，能穿透整层树冠并与树干、地表作用，对生物量最敏感，也能探测浅层地下。欧空局 BIOMASS 卫星采用该波段。"},
+{l:"Ka 波段雷达高度计",r:"海面高度、有效波高与湖面水位",e:"高度计垂直发射脉冲，测往返时间得到海面高度；回波波形还能反演有效波高与风速。Sentinel-3 SRAL、Jason 系列都用它。"},
+{l:"Ka/Ku 双频云廓线雷达",r:"云的垂直结构与降水",e:"云滴对毫米波有微弱后向散射，雷达能给出云底、云顶和内部的垂直廓线。CloudSat 的 CPR 是这类载荷的代表。"},
 {l:"红光 0.63—0.68 μm",r:"植被叶绿素强吸收，NDVI 的红通道",e:"红光被叶绿素大量吸收，反射率随长势下降。GF-1/GF-6、Sentinel-2 都标配该波段。"},
 {l:"近红外 0.84—0.88 μm",r:"健康植被高反射，NDVI 的近红外通道",e:"叶片细胞结构强烈反射近红外，是植被指数另一根支柱。国产高分系列全部具备。"},
 {l:"红边 0.70—0.74 μm",r:"叶绿素胁迫与作物长势的敏感指示",e:"叶绿素下降时红边向短波方向偏移。高分六号专门加了红边波段服务农业。"},
@@ -759,6 +935,12 @@ const L4_POOL=[
    a 为正确选项下标数组（多选）
    ============================================================ */
 const L5_POOL=[
+{q:"黄山风景区做植被覆盖度估算，山地阴影很重，需要哪两类数据配合？",o:["Sentinel-2 多光谱","DEM 地形数据","MODIS 250 m","GF-7 立体像对"],a:[0,1],e:"Sentinel-2 的 10 m 红与近红外算 NDVI，DEM 用来做坡度坡向与阴影掩膜，避免把阴影当成低覆盖。MODIS 太粗，GF-7 幅宽小、成本高。",tip:"国产高分七号可提供高精度 DEM，与 Sentinel-2 组合是山地定量遥感的常见做法。",hint:"一个算植被指数，一个管地形阴影。"},
+{q:"监测池州长江岸线近 20 年的变化，最合理的组合是？",o:["Landsat 长序列","Sentinel-2 近期影像","MODIS 每日影像","TerraSAR-X 聚束"],a:[0,1],e:"Landsat 从 1980 年代起提供 30 m 长序列，看历史岸线；Sentinel-2 10 m 看近五年细节。MODIS 太粗，TerraSAR-X 幅宽太小、费用高。",tip:"我国高分系列与 Landsat、Sentinel-2 可衔接，做岸线、湿地长时序监测。",hint:"历史靠长序列，现在靠 10 m。"},
+{q:"城市黑臭水体排查，需要识别小型河道与排污口，选哪两颗？",o:["Sentinel-2","GF-2","MODIS","FY-4A"],a:[0,1],e:"Sentinel-2 10 m 多光谱对水体与叶绿素敏感，适合筛查；GF-2 0.8 m 能看清窄河道与排口位置。MODIS 与 FY-4A 像元太大。",tip:"高分二号 0.8 m 是国产城市精细调查的主力数据。",hint:"一个筛查、一个看清。"},
+{q:"矿山复绿成效评估，既要看植被长势，也要看裸地与蚀变矿物，选哪两颗？",o:["GF-6 WFV","GF-5 AHSI","Sentinel-1","MODIS"],a:[0,1],e:"GF-6 的红边与宽幅看植被恢复长势；GF-5 的 330 波段高光谱识别裸地与蚀变矿物。SAR 与 MODIS 不解决成分问题。",tip:"高分五号高光谱是国产矿物填图与生态调查的核心载荷。",hint:"一个管长势，一个管成分。"},
+{q:"湿地芦苇生物量估算，光学与雷达如何配合？",o:["Sentinel-2 算 NDVI","Sentinel-1 提供结构信息","Landsat-9 热红外","GOCI-II 水色"],a:[0,1],e:"光学 NDVI 反映绿度与覆盖，SAR 后向散射对茎秆结构、含水量与生物量敏感，两者回归建模精度更高。热红外与水色不直接给生物量。",tip:"国产高分三号同样可提供 C 波段后向散射，用于湿地生物量建模。",hint:"绿度 + 结构，两类信息互补。"},
+{q:"山区高速公路选线前期，需要地形与地表覆盖两类底图，选哪两个？",o:["资源三号/GF-7 立体像对","DEM 坡度坡向分析","MODIS 每日影像","GOCI-II"],a:[0,1],e:"ZY-3、GF-7 的立体像对可生成高精度 DEM，再做坡度坡向与工程地质解译；MODIS 与 GOCI-II 分辨率不足以支撑选线。",tip:"资源三号与高分七号是我国 1:5 万、1:1 万立体测图的主力。",hint:"先有地形，再谈线路。"},
 {q:"监测巢湖夏季蓝藻，需要日尺度高频水色，并要较高分辨率看清湖湾。",o:["Sentinel-2","GOCI-II","HY-1C 海洋一号C","Landsat-8"],a:[0,2],e:"HY-1C 提供每日水色，Sentinel-2 的 10 m 细节补湖湾。GOCI-II 是静止水色，但主要覆盖海域，对内陆湖不适用。",tip:"HY-1C 是我国自主海洋水色卫星，支撑近海与湖泊蓝藻、悬浮泥沙业务监测。",hint:"需要“每日水色”与“10 m 细节”各一颗。"},
 {q:"池州城市街区尺度城市热岛，反演地表温度。",o:["GF-2","Landsat-8/9 TIRS","SDGSAT-1","Sentinel-1"],a:[1,2],e:"Landsat TIRS 100 m 热红外是经典选择；SDGSAT-1 的 30 m 热红外更细，适合街区尺度。",tip:"SDGSAT-1 是我国科学卫星，30 m 热红外用于城市热环境研究。",hint:"找带热红外通道的卫星，注意分辨率。"},
 {q:"皖南水稻地块识别作物胁迫，需要红边波段。",o:["Landsat-5","GF-6 高分六号","Sentinel-2","MODIS"],a:[1,2],e:"GF-6 的 8 波段含红边与黄波段；Sentinel-2 的 B5/B6 红边也成熟。Landsat-5 没有红边。",tip:"高分六号是我国专门面向农业的卫星，自带红边、黄波段。",hint:"红边是关键词，注意哪些载荷真的有红边。"},
@@ -783,6 +965,9 @@ const L5_POOL=[
    数据 · 第 6 关：障碍题（10 题抽取 6）+ 终点 Boss（固定）
    ============================================================ */
 const L6_POOL=[
+{q:"长江池州段做“岸线—湿地—城市”一体化监测，需要宽幅普查、亚米细节与全天候三类能力，选哪三颗？",o:["GF-1 WFV","GF-2","Sentinel-1","MODIS"],a:[0,1,2],e:"GF-1 WFV 16 m、800 km 幅宽做流域普查；GF-2 0.8 m 看岸线与建筑细节；Sentinel-1 穿云补阴雨天的水面与淹没范围。MODIS 太粗。",tip:"高分一号宽幅 + 高分二号亚米 + SAR，是国产“普查—详查—应急”的典型组合。",hint:"宽、细、穿云，各一颗。"},
+{q:"皖南茶园春季霜冻预警，需要夜间地表温度与地块长势两类信息，怎么选？",o:["MODIS/FY-3D 夜间地表温度","GF-6 红边长势","Sentinel-3 水色","GOCI-II"],a:[0,1],e:"霜冻看夜间最低地温，MODIS、FY-3D 的 11/12 μm 分裂窗可每日反演；GF-6 红边看冻后长势恢复。水色载荷与霜冻无关。",tip:"风云三号 D 的 250 m 热红外通道可支撑国产夜间地温与霜冻监测。",hint:"一个测温度，一个看长势。"},
+{q:"平天湖汛期做“水质—岸带—淹没”三件事，最合理的组合是？",o:["HY-1C 水色","GF-6 宽幅岸带","GF-3 SAR 淹没范围","Landsat-9 热红外"],a:[0,1,2],e:"HY-1C 每日水色看叶绿素与浊度；GF-6 16 m 宽幅看岸带植被与泥沙；GF-3 穿云提取淹没边界。热红外不是汛期淹没的主数据。",tip:"海洋一号 C、高分六号、高分三号分别覆盖水色、宽幅光学与雷达应急。",hint:"水色、岸带、淹没，三条线。"},
 {q:"对长江中下游流域做长时间序列农作物监测，既要大区域普查，又要地块级胁迫识别，选国产组合。",o:["GF-6 WFV","GF-1 WFV","Landsat-5","WorldView-3"],a:[0,1],e:"GF-6 的 16 m 红边负责地块胁迫，GF-1 WFV 的 800 km 宽幅负责流域普查，两者同为国产、可长期业务运行。",tip:"我国高分系列已构建起国产农业遥感业务观测体系。",hint:"一大区域、一地块，各选一颗国产星。"},
 {q:"东南沿海夏季台风频发：①分钟级跟踪台风云系；②台风过后云雨条件下识别淹没范围。",o:["FY-4A","GF-3","Sentinel-2","MODIS"],a:[0,1],e:"FY-4A 静止 15 分钟全盘跟踪云系；GF-3 C 波段 SAR 穿云提取淹没范围。",tip:"风云四号盯台风、高分三号看洪涝，是国产灾害应急的经典组合。",hint:"一个静止、一个雷达。"},
 {q:"巢湖流域长期蓝藻监测：既要日内高频捕捉暴发，也要较高分辨率看清湖湾细节。",o:["HY-1C","Sentinel-2","Landsat-8","GF-7"],a:[0,1],e:"HY-1C 每日水色捕捉暴发，Sentinel-2 10 m 看湖湾细节；Landsat 16 天太慢，GF-7 无专门水色波段。",tip:"海洋一号 C 是我国自主水色卫星，可支撑内陆湖泊蓝藻监测。",hint:"高频 + 细节，各一颗。"},
@@ -814,12 +999,12 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[
 const pickN=(a,n)=>shuffle(a).slice(0,n);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const KEY='orbit-class-game-v1';
-const RANKS=['见习观察员','波段解析员','选星学徒','初级调度员','遥感赛车手','国家级对地观测总调度'];
+const RANKS=['见习观察员','分辨率分拣员','轨道观测员','波段读图员','选星决策员','国家级对地观测总调度'];
 const LEVELS=[
-{id:'lv1',no:'01',name:'认星台',sub:'记忆翻卡',desc:'从 54 对卫星卡里随机抽牌，翻牌配对。连续两轮全对通关，认全中外主力卫星。',rk:0},
-{id:'lv2',no:'02',name:'分辨率分拣站',sub:'拖拽分类',desc:'卫星卡向下掉落，拖进亚米 / 米 / 十米 / 百米 / 千米五个箱子，错三次重置。',rk:1},
-{id:'lv3',no:'03',name:'轨道与重访实验室',sub:'选择题',desc:'30 题库随机抽 8 题，讲清幅宽、轨道、组网如何决定重访。答对 7 题通关。',rk:2},
-{id:'lv4',no:'04',name:'波段效应连连看',sub:'连线题',desc:'左波段右现象，连错自动弹回。连续两轮零错误通关。',rk:3},
+{id:'lv1',no:'01',name:'认星台',sub:'记忆翻卡',desc:'从卫星卡里随机抽牌，翻牌配对。连续两轮全对通关，认全中外主力卫星。',rk:0},
+{id:'lv2',no:'02',name:'分辨率分拣站',sub:'拖拽分类',desc:'卫星卡下落，拖进亚米 / 米 / 十米 / 百米 / 千米五箱。按卡面载荷最细分辨率归档，错三次结束。',rk:1},
+{id:'lv3',no:'03',name:'轨道与重访实验室',sub:'选择题',desc:'45 道题库随机抽 8 题，讲清幅宽、轨道、组网如何决定重访。答对 7 题通关。',rk:2},
+{id:'lv4',no:'04',name:'波段效应连连看',sub:'连线题',desc:'左波段右现象，连错弹回并给解析；3 点生命，一轮 6 组连对即通关。',rk:3},
 {id:'lv5',no:'05',name:'赛车竞速',sub:'应用选星',desc:'自己踩油门冲过 6 个检查站，答对加速、答错减速，生命耗尽自动进下一关。',rk:4},
 {id:'lv6',no:'06',name:'马里奥式闯关',sub:'综合方案',desc:'跳跃、连跳、捡枪打怪兽，躲开巨石与雾墙，最后在平天湖 Boss 闸门交出方案。',rk:5}
 ];
@@ -907,6 +1092,7 @@ function toast(msg,cls){
   const el=document.createElement('div');
   el.className='toast '+(cls||''); el.innerHTML=msg;
   box.appendChild(el);
+  while(box.children.length>3)box.removeChild(box.firstChild);
   setTimeout(()=>{el.style.transition='.3s';el.style.opacity='0';el.style.transform='translateX(16px)';},3200);
   setTimeout(()=>el.remove(),3600);
 }
@@ -1031,14 +1217,14 @@ function refreshManualBtns(){
 function addMan(id,n){MAN[id]=(MAN[id]||0)+n;refreshManualBtns();}
 
 let manInt=0;
-function manualSheet(id,html,onResume){
+function manualSheet(id,html,onResume,sec){
   if((MAN[id]||0)<=0){toast('本关手册次数用完了','bad');return false;}
   MAN[id]--;refreshManualBtns();
-  let left=30;
-  const box=openModal({title:'📖 '+MANUAL_TITLE[id]+' · 记忆时间 30 秒',closable:true});
+  let left=sec||30;
+  const box=openModal({title:'📖 '+MANUAL_TITLE[id]+' · 记忆时间 '+left+' 秒',closable:true});
   const body=$('.mbody',box);
-  body.innerHTML='<div class="mantimer"><span>剩余 <b id="manLeft">30</b> 秒</span><span class="manbar"><i id="manFill" style="width:100%"></i></span></div>'+html+
-    '<p class="note" style="margin-top:8px">30 秒后自动关闭；看够了也可以点右上角 ✕ 提前关闭。</p>';
+  body.innerHTML='<div class="mantimer"><span>剩余 <b id="manLeft">'+left+'</b> 秒</span><span class="manbar"><i id="manFill" style="width:100%"></i></span></div>'+html+
+    '<p class="note" style="margin-top:8px">'+left+' 秒后自动关闭；看够了也可以点右上角 ✕ 提前关闭。</p>';
   modalCloseHook=()=>{if(manInt){clearInterval(manInt);manInt=0;} if(onResume)onResume();};
   clearInterval(manInt);
   manInt=setInterval(()=>{
@@ -1046,7 +1232,7 @@ function manualSheet(id,html,onResume){
     left--;
     const l=$('#manLeft'),f=$('#manFill');
     if(l)l.textContent=Math.max(0,left);
-    if(f)f.style.width=(Math.max(0,left)/30*100)+'%';
+    if(f)f.style.width=(Math.max(0,left)/(sec||30)*100)+'%';
     if(left<=0){clearInterval(manInt);manInt=0;closeModal();toast('时间到，手册自动关闭','bad');}
   },1000);
   return true;
@@ -1114,6 +1300,10 @@ function renderHome(){
   set('stPlays',S.plays);
   set('stBest',S.runs.length?Math.max.apply(null,S.runs.map(r=>r.score)):0);
   $('#rankBadge').textContent=RANKS[clamp(S.rank,0,5)];
+  const __doneN=LEVELS.filter(l=>S.done[l.id]).length;
+  const __hp=$('#heroProg'),__ht=$('#heroProgTxt');
+  if(__hp)__hp.style.width=Math.round(__doneN/LEVELS.length*100)+'%';
+  if(__ht)__ht.textContent=__doneN+' / '+LEVELS.length;
   paintScore();
   const grid=$('#levelGrid');grid.innerHTML='';
   LEVELS.forEach((l,i)=>{
@@ -1153,7 +1343,19 @@ function showIntro(){
 
 /* ---------------- 导航 ---------------- */
 let currentLevel=null;
+const LEVEL_MODULE={lv1:'L1',lv2:'L2',lv3:'L3',lv4:'L4',lv5:'L5',lv6:'L6'};
+function stopOtherLevels(exceptId){
+  /* 切关时先把其他关卡彻底停掉：循环、定时器、遗留卡片、残留提示 */
+  Object.keys(LEVEL_MODULE).forEach(id=>{
+    if(id===exceptId)return;
+    const m=window[LEVEL_MODULE[id]];
+    if(m&&typeof m.stop==='function'){try{m.stop();}catch(e){}}
+  });
+  const tb=$('#toasts');if(tb)tb.innerHTML='';
+}
 function goLevel(id){
+  stopOtherLevels(id);
+  if(modalOpen())closeModal();
   $$('.screen').forEach(s=>s.classList.remove('active'));
   const sc=$('#'+id);if(!sc)return;
   sc.classList.add('active');
@@ -1169,8 +1371,7 @@ function goLevel(id){
   if(TUT[id])showTutorial(id);
 }
 function goHome(){
-  if(window.L5)L5.stop();
-  if(window.L6)L6.stop();
+  stopOtherLevels(null);
   if(RUN.active)finishRun(false);
   $$('.screen').forEach(s=>s.classList.remove('active'));
   $('#home').classList.add('active');
@@ -1560,9 +1761,10 @@ window.L1=L1;
 const L2=(function(){
   const arena=$('#arena'), layer=$('#fallLayer'), binsEl=$('#bins');
   const okEl=$('#l2ok'), lifeEl=$('#l2life');
-  let queue=[], cards=[], ok=0, lives=3, running=false, raf=0, last=0, spawnClock=0, manual=1, ended=false, paused=false;
-  const CARD_W=132, CARD_H=44;
+  let queue=[], cards=[], ok=0, lives=3, running=false, raf=0, last=0, spawnClock=0, manual=1, ended=false, paused=false, lastDropToast=0;
+  const CARD_W=164, CARD_H=54, GOAL=15;
 
+  function inLevel(){const s=$('#lv2');return !!(s&&s.classList.contains('active'));}
   function buildBins(){
     binsEl.innerHTML='';
     L2_TIERS.forEach((t,i)=>{
@@ -1573,29 +1775,33 @@ const L2=(function(){
   }
   function refillQueue(){
     queue=shuffle(L2_POOL);
-    if(lives<2){ // 生命吃紧时多给十米/百米这类常见档，降低挫败
+    if(lives<2){ // 生命吃紧时先给十米/百米这类常见档，降低挫败
       queue=queue.sort((a,b)=>(a.tier===2?0:1)-(b.tier===2?0:1));
     }
   }
   function start(){
     startRun('lv2');
     buildBins();
-    cards.forEach(c=>c.el.remove());cards=[];
-    ok=0;lives=3;ended=false;paused=false;spawnClock=0;
+    cards.forEach(c=>{try{c.el.remove();}catch(e){}});cards=[];
+    layer.innerHTML='';
+    ok=0;lives=3;ended=false;paused=false;spawnClock=0;last=0;lastDropToast=0;
     MAN.lv2=2;refreshManualBtns();
     refillQueue();
     okEl.textContent='0';lifeEl.textContent='❤❤❤';
-    running=true;last=0;
+    running=true;
     cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
   }
   function spawn(){
-    if(cards.length>=3||queue.length===0&&cards.length>0)return;
+    if(cards.length>=3)return;
     if(!queue.length)refillQueue();
+    if(!queue.length)return;
     const item=queue.pop();
-    const el=document.createElement('div');el.className='fallcard';el.textContent=item.n;
-    const x=Math.max(8,Math.min(arena.clientWidth-CARD_W-8,Math.random()*(arena.clientWidth-CARD_W)));
-    const c={el,item,x,y:-CARD_H-4,vy:0,drag:false,done:false};
-    el.style.left=x+'px';el.style.top=c.y+'px';
+    const el=document.createElement('div');el.className='fallcard';
+    el.innerHTML='<b>'+item.n+'</b><i>'+item.p+'</i>';
+    const w=Math.min(CARD_W,Math.max(124,arena.clientWidth*0.44));
+    const x=Math.max(8,Math.min(arena.clientWidth-w-8,Math.random()*(arena.clientWidth-w)));
+    const c={el,item,x,y:-CARD_H-6,drag:false,done:false};
+    el.style.left=x+'px';el.style.top=c.y+'px';el.style.width=w+'px';
     layer.appendChild(el);cards.push(c);
     bindDrag(c);
   }
@@ -1612,8 +1818,9 @@ const L2=(function(){
     el.addEventListener('pointermove',e=>{
       if(!dragging)return;
       const r=layer.getBoundingClientRect();
-      c.x=clamp(e.clientX-r.left-ox,0,r.width-CARD_W);
-      c.y=clamp(e.clientY-r.top-oy,0,r.height-CARD_H);
+      const h=c.el.offsetHeight||CARD_H;
+      c.x=clamp(e.clientX-r.left-ox,0,Math.max(0,r.width-(c.el.offsetWidth||CARD_W)));
+      c.y=clamp(e.clientY-r.top-oy,0,Math.max(0,r.height-h));
       el.style.left=c.x+'px';el.style.top=c.y+'px';
       highlightBin(e.clientX,e.clientY);
     });
@@ -1637,7 +1844,7 @@ const L2=(function(){
   }
   function drop(c,cx,cy){
     const bin=binUnder(cx,cy);
-    if(!bin){ // 没放到箱子里，继续掉
+    if(!bin){ // 没放到箱子里，留在原地继续处理
       c.y=Math.max(0,c.y);return;
     }
     const tier=Number(bin.dataset.tier);
@@ -1647,7 +1854,7 @@ const L2=(function(){
       addScore(SCORE.l2ok);
       c.done=true;c.el.remove();cards=cards.filter(x=>x!==c);
       toast('✓ '+c.item.n+' → '+L2_TIERS[tier].t+'　+'+SCORE.l2ok,'good');
-      if(ok>=15)finish(true);
+      if(ok>=GOAL)finish(true);
     }else{
       bin.classList.add('bad');setTimeout(()=>bin.classList.remove('bad'),450);
       lives--;updateLife();
@@ -1666,20 +1873,21 @@ const L2=(function(){
       title:'分辨率分拣 × 解析',
       html:'<div class="qtext">'+item.n+'　你放进了「'+L2_TIERS[userTier].t+'」</div>'+
         '<div class="explain bad"><b>正确答案：'+L2_TIERS[item.tier].t+'</b><br>'+item.e+'</div>'+
-        (item.c?'<div class="achievement">🇨🇳 国产卫星，记牢它的分辨率档。</div>':''),
+        '<div class="achievement" style="margin-top:8px">判定口径：按卡面上这台载荷<b>最细</b>的分辨率归档。同一颗星不同载荷分开算——GF-1 PMS 是 2 m（米级），GF-1 WFV 是 16 m（十米级）。</div>'+
+        (item.c?'<div class="achievement" style="margin-top:8px">🇨🇳 国产卫星，记牢它的分辨率档。</div>':''),
       actions:[{label:'继续分拣',cls:'primary',onClick:()=>{closeModal();paused=false;last=0;}}]
     });
   }
   function finish(win){
-    ended=true;running=false;cancelAnimationFrame(raf);
-    cards.forEach(c=>c.el.remove());cards=[];
+    ended=true;running=false;cancelAnimationFrame(raf);raf=0;
+    cards.forEach(c=>{try{c.el.remove();}catch(e){}});cards=[];
     paused=false;closeModal();
     if(win){
       addScore(SCORE.l2clear);
       const rec=completeLevel('lv2',1);
       openModal({
-        title:'🎉 第 2 关通关 · 波段解析员',
-        html:'<div style="font-size:44px;text-align:center">📦</div><p style="text-align:center;margin-top:8px">正确分拣 15 张，还剩 '+lives+' 点生命。本关得分 <b style="color:#ffd166">'+(rec?rec.score:0)+'</b> 分。</p><p class="note" style="margin-top:10px">下一关：为什么有的卫星 16 天回来一次，有的每天都有？</p>',
+        title:'🎉 第 2 关通关 · 分辨率分拣员',
+        html:'<div style="font-size:44px;text-align:center">📦</div><p style="text-align:center;margin-top:8px">正确分拣 '+GOAL+' 张，还剩 '+lives+' 点生命。本关得分 <b style="color:#ffd166">'+(rec?rec.score:0)+'</b> 分。</p><p class="note" style="margin-top:10px">下一关：为什么有的卫星 16 天回来一次，有的每天都有？</p>',
         actions:[{label:'去第 3 关',cls:'primary',onClick:()=>{closeModal();goLevel('lv3');}},{label:'再玩一次',onClick:()=>{closeModal();start();}}]
       });
     }else{
@@ -1688,6 +1896,7 @@ const L2=(function(){
   }
   function loop(ts){
     if(!running)return;
+    if(!inLevel()){stop();return;}   // 已经离开第 2 关，立刻停，不再产生任何提示
     if(!last)last=ts;
     const dt=Math.min(40,ts-last);last=ts;
     if(!paused&&!ended){
@@ -1699,10 +1908,14 @@ const L2=(function(){
         if(c.drag||c.done)return;
         c.y+=speed*dt/1000;
         c.el.style.top=c.y+'px';
-        if(c.y>arena.clientHeight-10){
+        if(c.y>arena.clientHeight-8){
           c.done=true;c.el.remove();cards=cards.filter(x=>x!==c);
           queue.push(c.item);
-          toast('卡片掉出去了，稍后会再出现','bad');
+          const now=performance.now();
+          if(now-lastDropToast>9000){   // 同一条提示不要刷屏
+            lastDropToast=now;
+            toast('有卡片滑出屏幕，已放回队列重新出现','bad');
+          }
         }
       });
     }
@@ -1711,18 +1924,28 @@ const L2=(function(){
   function useManual(){
     if(ended)return;
     paused=true;
-    const html='<table class="manualtable"><thead><tr><th>档位</th><th>范围</th><th>典型卫星</th></tr></thead><tbody>'+
-      '<tr><td>亚米级</td><td>&lt; 1 m</td><td>WorldView-3 0.31、GF-2 0.8、GF-7 0.65</td></tr>'+
-      '<tr><td>米级</td><td>1—10 m</td><td>SPOT-6 1.5、ZY-3 2.1、GF-1 PMS 2、Planet 3</td></tr>'+
-      '<tr><td>十米级</td><td>10—100 m</td><td>Sentinel-2 10、GF-6 WFV 16、Landsat 30</td></tr>'+
-      '<tr><td>百米级</td><td>100—1000 m</td><td>OLCI 300、MERIS 300、HY-1C CZI 50、GOCI 250</td></tr>'+
-      '<tr><td>千米级</td><td>≥ 1 km</td><td>MODIS 250—1000、AVHRR 1000、FY-4A 500—4000</td></tr>'+
-      '</tbody></table>';
-    const ok=manualSheet('lv2',html,()=>{paused=false;last=0;if(running&&!raf)raf=requestAnimationFrame(loop);});
+    const html='<table class="manualtable"><thead><tr><th>档位</th><th>区间（左闭右开）</th><th>典型载荷（按最细分辨率）</th></tr></thead><tbody>'+
+      '<tr><td>亚米级</td><td>&lt; 1 m</td><td>WorldView-3 0.31、北京三号B 0.3、GF-2 PMS 0.8、GF-7 0.65、TerraSAR-X 聚束 0.25</td></tr>'+
+      '<tr><td>米级</td><td>1 — 10 m</td><td>GF-3 聚束 1、SPOT-6 1.5、ZY-3 2.1、GF-1 PMS 2、PlanetScope 3、CBERS-04 5、GF-1 PMS 多光谱 8</td></tr>'+
+      '<tr><td>十米级</td><td>10 — 100 m</td><td>Sentinel-2 10、Sentinel-1 IW 10、GF-1 WFV 16、GF-6 WFV 16、Landsat-8 30、GF-4 可见光 50、HY-1C CZI 50</td></tr>'+
+      '<tr><td>百米级</td><td>100 — 1000 m</td><td>MODIS 250、GOCI-II 250、FY-3D 250、VIIRS 375、OLCI 300、FY-4A 500、Himawari 500、GF-3 扫描 500</td></tr>'+
+      '<tr><td>千米级</td><td>≥ 1 km</td><td>AVHRR 1 km、CloudSat 1.4 km、OCO-2 2.3 km、TROPOMI 7 km、SMAP 9 km、SMOS 35 km</td></tr>'+
+      '</tbody></table>'+
+      '<div class="achievement" style="margin-top:10px"><b>判定口径（考试也按这个说）</b><br>'+
+      '1. 只看卡面写的那台载荷，取它<b>最细</b>的空间分辨率，不看幅宽、不看其他载荷。<br>'+
+      '2. 区间左闭右开：&lt;1、1—10、10—100、100—1000、≥1000 m，10 m 归十米级，100 m 归百米级。<br>'+
+      '3. 同一颗星的不同载荷分开出题：GF-1 PMS 全色 2 m 归米级，GF-1 WFV 16 m 归十米级；WorldView-3 全色 0.31 m 归亚米级，多光谱 1.24 m 归米级。<br>'+
+      '4. 多档载荷（如 MODIS 250—1000 m）按最细的 250 m 归百米级。</div>';
+    const ok=manualSheet('lv2',html,()=>{paused=false;last=0;if(running&&!raf)raf=requestAnimationFrame(loop);},45);
     if(!ok){paused=false;}
   }
   $('#l2manual').onclick=useManual;
-  return {start,stop(){running=false;cancelAnimationFrame(raf);} ,get ok(){return ok;}};
+  return {start,stop(){
+    running=false;paused=true;ended=true;
+    cancelAnimationFrame(raf);raf=0;
+    cards.forEach(c=>{try{c.el.remove();}catch(e){}});cards=[];
+    layer.innerHTML='';
+  },get ok(){return ok;}};
 })();
 window.L2=L2;
 
@@ -1804,25 +2027,29 @@ window.L3=L3;
    ============================================================ */
 const L4=(function(){
   const board=$('#linkBoard'), svg=$('#linkSvg'), colL=$('#colL'), colR=$('#colR');
-  const doneEl=$('#l4done'), streakEl=$('#l4streak');
-  let pairs=[],selLeft=null,solved=[],doneCount=0,errors=0,round=1,streak=0,manual=1,ended=false,used=new Set();
+  const doneEl=$('#l4done'), lifeEl=$('#l4streak');
+  let pairs=[],selLeft=null,solved=[],doneCount=0,errors=0,lives=3,round=1,ended=false,used=new Set(),autoT=0;
+  const GOAL=6;
 
+  function cancelAuto(){if(autoT){clearTimeout(autoT);autoT=0;}}
+  function updateLife(){lifeEl.textContent='❤'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives));}
   function start(){
+    cancelAuto();
     startRun('lv4');
-    round=1;streak=0;solved=[];used=new Set();ended=false;errors=0;
+    lives=3;errors=0;round=1;solved=[];used=new Set();ended=false;selLeft=null;
     MAN.lv4=2;refreshManualBtns();
+    updateLife();
     deal();
   }
   function deal(){
     let pool=L4_POOL.filter(p=>!used.has(p.l));
-    if(pool.length<6)pool=L4_POOL.slice();
-    pairs=pickN(pool,6);
+    if(pool.length<GOAL){used=new Set();pool=L4_POOL.slice();}
+    pairs=pickN(pool,GOAL);
     pairs.forEach(p=>used.add(p.l));
-    solved=[];doneCount=0;errors=0;selLeft=null;
+    solved=[];doneCount=0;selLeft=null;
     renderBoard();
-    doneEl.textContent='0';updateStreak();
+    doneEl.textContent='0';
   }
-  function updateStreak(){streakEl.textContent='连续 '+streak+'/2';}
   function renderBoard(){
     colL.innerHTML='';colR.innerHTML='';
     svg.innerHTML='';
@@ -1853,30 +2080,33 @@ const L4=(function(){
       doneCount++;doneEl.textContent=doneCount;
       addScore(SCORE.l4ok);
       selLeft=null;
-      toast('✓ '+pairs[pid].l+' ↔ '+pairs[pid].r+'　+'+SCORE.l4ok,'good');
-      if(doneCount>=6)roundDone();
+      const p=pairs[pid];
+      toast('✓ '+p.l+' ↔ '+p.r+'　+'+SCORE.l4ok,'good');
+      if(doneCount>=GOAL)roundDone();
     }else{
-      errors++;addScore(SCORE.l4bad);
-      if(errors>=5&&!ended){
-        ended=true;
-        toast('错误已满 5 次，第 4 关结束','bad');
-        setTimeout(()=>autoAdvance('lv4','错误满 5 次，自动进入第 5 关'),600);
-      }
+      errors++;lives--;updateLife();
+      addScore(SCORE.l4bad);
+      const p=pairs[L.pid];
       L.el.classList.add('err');el.classList.add('err');
       drawLine(L.el,el,false);
-      const p=pairs[pid];
-      toast('✗ 连错了：'+pairs[L.pid].l+' 应对应「'+pairs[L.pid].r+'」　'+SCORE.l4bad,'bad');
+      toast('✗ 连错：'+p.l+' 应对应「'+p.r+'」　'+SCORE.l4bad,'bad');
       setTimeout(()=>{
         $$('.node.err').forEach(n=>n.classList.remove('err'));
         $$('.node.sel').forEach(n=>n.classList.remove('sel'));
         $$('line[data-tmp]',svg).forEach(l=>l.remove());
-      },520);
+      },560);
       selLeft=null;
-      pushWrong({q:'「'+pairs[L.pid].l+'」对应的应用是？',o:[pairs[L.pid].r,'区分云雪与土壤湿度','城市夜光与人口','海面风场'],a:[0],e:pairs[L.pid].e},'第 4 关 · 波段');
+      pushWrong({q:'「'+p.l+'」对应的应用是？',o:[p.r,'区分云雪与土壤湿度','城市夜光与人口','海面风场'],a:[0],e:p.e},'第 4 关 · 波段');
+      if(lives<=0){
+        ended=true;
+        toast('生命耗尽，第 4 关结束','bad');
+        autoT=setTimeout(()=>autoAdvance('lv4','生命耗尽，自动进入第 5 关'),900);
+      }
     }
   }
   function drawLine(le,re,locked){
     const br=board.getBoundingClientRect(),lr=le.getBoundingClientRect(),rr=re.getBoundingClientRect();
+    if(!lr.width||!rr.width)return;
     const ns='http://www.w3.org/2000/svg';
     const line=document.createElementNS(ns,'line');
     line.setAttribute('x1',lr.right-br.left);
@@ -1891,39 +2121,60 @@ const L4=(function(){
     svg.appendChild(line);
   }
   function roundDone(){
-    if(errors===0){streak++;toast('✓ 本轮 6 组全对，连续 '+streak+' 轮','good');}
-    else{streak=0;toast('本轮有 '+errors+' 次连错，连续计数归零，再来一轮','bad');}
-    updateStreak();
-    if(streak>=2){
-      addScore(SCORE.l4clear);
-      const rec=completeLevel('lv4',3);
-      openModal({
-        title:'🎉 第 4 关通关 · 初级调度员',
-        html:'<div style="font-size:44px;text-align:center">🌈</div><p style="text-align:center;margin-top:8px">连续两轮零错误完成连线，本关得分 <b style="color:#ffd166">'+(rec?rec.score:0)+'</b> 分。</p><p class="note" style="margin-top:10px">记四条主线：红光看植被、红边看胁迫、短波红外看云雪矿物、热红外看温度；雷达看形变与洪涝。</p>',
-        actions:[{label:'去第 5 关',cls:'primary',onClick:()=>{closeModal();goLevel('lv5');}},{label:'再练一轮',onClick:()=>{closeModal();start();}}]
-      });
-    }else{
-      round++;setTimeout(deal,700);
-    }
+    if(ended)return;
+    ended=true;cancelAuto();
+    addScore(SCORE.l4clear);
+    const rec=completeLevel('lv4',3);
+    openModal({
+      title:'🎉 第 4 关通关 · 波段读图员',
+      html:'<div style="font-size:44px;text-align:center">🌈</div><p style="text-align:center;margin-top:8px">本轮 6 组全部连对，还剩 '+lives+' 点生命。本关得分 <b style="color:#ffd166">'+(rec?rec.score:0)+'</b> 分。</p><p class="note" style="margin-top:10px">四条主线：红光看植被、红边看胁迫、短波红外看云雪矿物、热红外看温度；雷达看形变与洪涝。</p><p class="note">4 秒后自动进入第 5 关。</p>',
+      actions:[{label:'立刻去第 5 关',cls:'primary',onClick:()=>{cancelAuto();closeModal();goLevel('lv5');}},{label:'再练一轮',onClick:()=>{cancelAuto();closeModal();start();}}]
+    });
+    autoT=setTimeout(()=>{autoT=0;if(currentLevel==='lv4'){closeModal();goLevel('lv5');}},4200);
   }
   function useManual(){
     if(ended)return;
-    const html='<table class="manualtable"><thead><tr><th>波段</th><th>典型应用</th></tr></thead><tbody>'+
-      '<tr><td>红光 0.63—0.68</td><td>叶绿素吸收、NDVI 红通道</td></tr>'+
-      '<tr><td>近红外 0.76—0.90</td><td>植被高反射、生物量</td></tr>'+
-      '<tr><td>红边 0.70—0.74</td><td>叶绿素胁迫、作物长势</td></tr>'+
-      '<tr><td>短波红外 1.6 / 2.2</td><td>云雪判别 / 蚀变矿物</td></tr>'+
-      '<tr><td>热红外 10—12</td><td>地表温度、海温</td></tr>'+
-      '<tr><td>中波红外 3.5—4.1</td><td>高温火点</td></tr>'+
-      '<tr><td>L 波段 SAR</td><td>形变、土壤水分、穿透植被</td></tr>'+
-      '</tbody></table>';
-    manualSheet('lv4',html);
+    const html='<table class="manualtable"><thead><tr><th>波段</th><th>关键机制</th><th>主要看什么</th></tr></thead><tbody>'+
+      '<tr><td>红光 0.63—0.68 μm</td><td>叶绿素强吸收</td><td>植被长势、NDVI 红通道</td></tr>'+
+      '<tr><td>近红外 0.84—0.88 μm</td><td>叶片细胞结构强反射</td><td>植被生物量、NDVI 近红外通道</td></tr>'+
+      '<tr><td>红边 0.70—0.74 μm</td><td>叶绿素下降时红边向短波偏移</td><td>作物胁迫、长势</td></tr>'+
+      '<tr><td>黄波段 0.59—0.63 μm</td><td>对悬浮泥沙敏感</td><td>浑浊水体、沿岸泥沙（GF-6 特有）</td></tr>'+
+      '<tr><td>蓝光 0.45—0.52 μm</td><td>水体衰减最小</td><td>清澈水体、水深与浑浊度</td></tr>'+
+      '<tr><td>海岸蓝 0.40—0.45 μm</td><td>穿透浅水、对气溶胶敏感</td><td>浅海、浑浊水体、大气校正</td></tr>'+
+      '<tr><td>绿光 0.52—0.60 μm</td><td>植被绿峰</td><td>绿度、浅水底质</td></tr>'+
+      '<tr><td>全色 0.45—0.90 μm</td><td>宽波段、进光量大</td><td>提高几何分辨率、与多光谱融合</td></tr>'+
+      '<tr><td>680—710 nm</td><td>藻类荧光在此抬升</td><td>水体叶绿素、赤潮蓝藻</td></tr>'+
+      '<tr><td>0.5—0.9 μm 微光</td><td>夜间弱光辐射</td><td>城市灯光、社会经济</td></tr>'+
+      '<tr><td>短波红外 1.6 μm</td><td>雪强吸收、云高反射</td><td>云雪判别、土壤湿度</td></tr>'+
+      '<tr><td>短波红外 2.1—2.3 μm</td><td>黏土碳酸盐诊断吸收</td><td>蚀变矿物、岩性</td></tr>'+
+      '<tr><td>热红外 10—12 μm</td><td>地物自身热辐射</td><td>地表温度、海温（分裂窗）</td></tr>'+
+      '<tr><td>中波红外 3.5—4.1 μm</td><td>高温目标辐射陡增</td><td>火点、秸秆焚烧</td></tr>'+
+      '<tr><td>1.38 μm</td><td>水汽强吸收</td><td>卷云检测</td></tr>'+
+      '<tr><td>0.905 / 0.936 μm</td><td>水汽吸收带</td><td>大气水汽含量</td></tr>'+
+      '<tr><td>O₂-A 0.76 μm</td><td>氧气吸收</td><td>大气校正、叶绿素荧光</td></tr>'+
+      '<tr><td>甲烷 1.65 μm</td><td>CH₄ 特征吸收</td><td>甲烷柱浓度、排放源</td></tr>'+
+      '<tr><td>CO₂ 1.6 / 2.0 μm</td><td>CO₂ 吸收带</td><td>二氧化碳柱浓度、碳源汇</td></tr>'+
+      '<tr><td>高光谱 400—2500 nm</td><td>连续窄波段、诊断性吸收</td><td>矿物识别、水体精细组分</td></tr>'+
+      '<tr><td>紫外 0.35—0.39 μm</td><td>臭氧与气溶胶吸收散射</td><td>气溶胶、臭氧柱浓度</td></tr>'+
+      '<tr><td>激光 532 / 1064 nm</td><td>主动测距</td><td>冰盖、海冰、树冠高程</td></tr>'+
+      '<tr><td>L 波段 SAR</td><td>波长长、可穿透冠层</td><td>形变、土壤水分、生物量</td></tr>'+
+      '<tr><td>C 波段 SAR</td><td>对水面与建筑敏感</td><td>洪涝、海冰、全天候成像</td></tr>'+
+      '<tr><td>X 波段 SAR</td><td>波长短、同天线分辨率高</td><td>城市细节、建筑形变</td></tr>'+
+      '<tr><td>P 波段 SAR</td><td>波长最长、穿透最强</td><td>森林生物量、浅层地下</td></tr>'+
+      '<tr><td>Ku / C 散射计</td><td>海面粗糙度改变后向散射</td><td>海面风场、台风风速</td></tr>'+
+      '<tr><td>Ka 高度计</td><td>测往返时间与波形</td><td>海面高度、有效波高、湖面水位</td></tr>'+
+      '<tr><td>Ka / Ku 云雷达</td><td>云滴后向散射</td><td>云的垂直结构、降水</td></tr>'+
+      '<tr><td>L 波段辐射计</td><td>含水量改变介电常数与亮温</td><td>土壤水分、海表盐度</td></tr>'+
+      '</tbody></table>'+
+      '<p class="note" style="margin-top:8px">表里的“关键机制”是判读依据：右边现象再换说法，抓住机制就能连对。本轮 6 组一定都在这张表里。</p>';
+    manualSheet('lv4',html,undefined,45);
   }
   $('#l4manual').onclick=useManual;
   window.addEventListener('resize',()=>{if(currentLevel==='lv4')requestAnimationFrame(()=>solved.forEach(s=>drawLine(s.li,s.ri,true)));});
-  return {start,stop(){ended=true;}};
+  return {start,stop(){ended=true;cancelAuto();}};
 })();
 window.L4=L4;
+
 
 /* ============================================================
    第 5 关 · 赛车竞速（Canvas）
@@ -3358,6 +3609,62 @@ window.addEventListener('error',e=>{
 renderHome();
 S.plays=(S.plays||0)+1;save();
 
+/* ================= 启动屏（v2） ================= */
+let bootRaf=0;
+function bootMeta(){
+  const done=LEVELS.filter(l=>S.done[l.id]).length;
+  const el=$('#bootMeta');
+  if(el)el.textContent=RANKS[clamp(S.rank,0,5)]+' · 已通关 '+done+'/6 · 累计 '+S.total+' 分';
+  const c=$('#bootCont');
+  if(c)c.style.display=(done>0||S.total!==0||S.runs.length>0)?'':'none';
+}
+function startBootFx(){
+  const cv=$('#bootCv');if(!cv)return;
+  const g=cv.getContext('2d');if(!g)return;
+  let w=0,h=0;const dpr=Math.min(2,window.devicePixelRatio||1);
+  function size(){
+    w=cv.clientWidth||window.innerWidth;
+    h=cv.clientHeight||window.innerHeight;
+    cv.width=Math.max(1,Math.floor(w*dpr));
+    cv.height=Math.max(1,Math.floor(h*dpr));
+    g.setTransform(dpr,0,0,dpr,0,0);
+  }
+  size();
+  const stars=Array.from({length:180},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,v:Math.random()*.4+.05,a:Math.random()*6.28}));
+  const metors=[];let t=0;
+  cancelAnimationFrame(bootRaf);
+  function frame(){
+    t++;
+    g.clearRect(0,0,w,h);
+    for(const s of stars){
+      s.y+=s.v;s.a+=.02;
+      if(s.y>h+2){s.y=-2;s.x=Math.random()*w;}
+      const al=(.28+.55*Math.abs(Math.sin(s.a))).toFixed(2);
+      g.beginPath();g.arc(s.x,s.y,s.r,0,6.2832);g.fillStyle='rgba(186,228,255,'+al+')';g.fill();
+    }
+    if(t%120===0){
+      metors.push({x:Math.random()*w*.7,y:Math.random()*h*.35,l:0,s:9+Math.random()*7});
+    }
+    for(let i=metors.length-1;i>=0;i--){
+      const m=metors[i];m.l+=m.s;m.x+=m.s;m.y+=m.s*.55;
+      const gr=g.createLinearGradient(m.x,m.y,m.x-m.l*.7,m.y-m.l*.45);
+      gr.addColorStop(0,'rgba(205,246,255,.95)');gr.addColorStop(1,'rgba(205,246,255,0)');
+      g.strokeStyle=gr;g.lineWidth=2;
+      g.beginPath();g.moveTo(m.x,m.y);g.lineTo(m.x-m.l*.7,m.y-m.l*.45);g.stroke();
+      if(m.l>280)metors.splice(i,1);
+    }
+    bootRaf=requestAnimationFrame(frame);
+  }
+  frame();
+}
+function bootHide(then){
+  const b=$('#boot');
+  if(!b){if(then)then();return;}
+  cancelAnimationFrame(bootRaf);bootRaf=0;
+  b.classList.add('out');
+  setTimeout(()=>{b.style.display='none';if(then)then();},680);
+}
+
 function welcome(){
   openModal({
     title:'🛰 欢迎来到「轨道课堂 · 遥感卫星闯关」',
@@ -3374,14 +3681,17 @@ function welcome(){
 let __jump='';
 try{__jump=(new URLSearchParams(location.search).get('lv')||'');}catch(e){}
 
+/* 启动屏：先亮屏，点“开始闯关”后再进入原有流程 */
+bootMeta();
+const __bs=$('#bootStart'),__bc=$('#bootCont');
+if(__bs)__bs.onclick=()=>{bootHide(()=>{ if(S.wrong.length)startReview(); else if(S.plays<=1)welcome(); });};
+if(__bc)__bc.onclick=()=>{bootHide(()=>{ if(S.wrong.length)startReview(); });};
 setTimeout(()=>{
+  startBootFx();
   if(/^[1-6]$/.test(__jump)){
-    closeModal();goLevel('lv'+__jump);
-    return;
+    bootHide(()=>{closeModal();goLevel('lv'+__jump);});
   }
-  if(S.wrong.length){startReview();}
-  else if(S.plays<=1){welcome();}
-},700);
+},260);
 </script>
 </body>
 </html>
