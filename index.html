@@ -672,6 +672,23 @@ body[data-lv="lv6"]{--acc:#ffd166}
 .satarch td.revcell{white-space:nowrap;color:#cfe6f7}
 .satarch td.rescell{color:#ffd166;font-weight:700;white-space:nowrap}
 .satarch td.nmcell{color:#eaf6ff;font-weight:700}
+
+/* ===== v6 追加：参数卡 5 行 / 档案表 7 列 / 速览按钮 ===== */
+.face.back.param{padding:6px 7px 5px}
+.face.back.param .pRow{font-size:9px;padding:1px 0;gap:4px}
+.face.back.param .pRow i{font-size:9px;opacity:.72;flex:0 0 auto}
+.face.back.param .pRow b{font-size:8.6px;line-height:1.15;max-width:88px;text-align:right;white-space:normal;overflow:hidden;text-overflow:clip;word-break:keep-all}
+.face.back.param .pSen{font-size:8.5px;color:#7f96b3;text-align:center;margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.satarch th{font-size:10.5px;white-space:nowrap}
+.satarch td{font-size:11px;line-height:1.3}
+.satarch td.yrcell,.satarch td.numb{white-space:nowrap;text-align:center;color:#cfe3ff}
+#l1scan.on{box-shadow:0 0 0 2px rgba(83,224,209,.45) inset;color:#53e0d1}
+
+@keyframes okFx{0%{box-shadow:0 0 0 0 rgba(83,224,209,.75)}100%{box-shadow:0 0 0 12px rgba(83,224,209,0)}}
+@keyframes badFx{0%{box-shadow:0 0 0 0 rgba(255,96,96,.8)}100%{box-shadow:0 0 0 12px rgba(255,96,96,0)}}
+#scorePill.okflash{animation:okFx .45s ease-out}
+#scorePill.badflash{animation:badFx .45s ease-out}
 </style>
 </head>
 <body>
@@ -818,6 +835,8 @@ body[data-lv="lv6"]{--acc:#ffd166}
           <span class="pill" id="l1round">第 1 / 2 轮</span>
           <span class="pill on" id="l1pool">核心池</span>
           <button class="btn small" id="l1manual">📖 查阅手册 ×2</button>
+          <button class="btn small" id="l1scan">👁 全牌速览 ×2</button>
+          <span class="pill" id="l1scanTimer" style="display:none"></span>
           <span class="pill" id="l1manTimer" style="display:none;cursor:pointer"></span>
           <span class="sub" id="l1hint">翻开两张卡，把卫星名和它的参数配成一对。</span>
         </div>
@@ -1026,6 +1045,62 @@ const L1_PAIRS=[
 {n:"PlanetScope",d:"光学小星座｜美国 Planet｜太阳同步｜3 m｜1 天｜2016 年起，日覆盖",t:0},
 {n:"SPOT-6/7",d:"NAOMI｜法国｜太阳同步｜1.5 m｜1—3 天｜2012/2014 年，商业宽幅光学",t:0}
 ];
+const SATSPEC={
+"Landsat-5":{k:"光学",b:"7",y:"1984—2013",r:"16 天（单星）"},
+"Landsat-7":{k:"光学",b:"8",y:"1999—至今",r:"16 天 / 8 天（与 L8）"},
+"Landsat-8":{k:"光学",b:"11",y:"2013—至今",r:"16 天 / 8 天（L8+L9）"},
+"Landsat-9":{k:"光学",b:"11",y:"2021—至今",r:"16 天 / 8 天（L8+L9）"},
+"Terra":{k:"光学",b:"36",y:"1999—至今",r:"1—2 天（单星）"},
+"Aqua":{k:"光学",b:"36",y:"2002—至今",r:"1—2 天（单星）"},
+"Sentinel-1A":{k:"雷达",b:"1",y:"2014—至今",r:"12 天 / 6 天（双星）"},
+"Sentinel-2A":{k:"光学",b:"13",y:"2015—至今",r:"10 天 / 5 天（双星）"},
+"Sentinel-2B":{k:"光学",b:"13",y:"2017—至今",r:"10 天 / 5 天（双星）"},
+"Sentinel-3":{k:"光学",b:"30",y:"2016—至今",r:"1—2 天（双星）"},
+"Sentinel-5P":{k:"光学",b:"5",y:"2017—至今",r:"1 天（单星）"},
+"NOAA-20":{k:"光学",b:"22",y:"2017—至今",r:"1 天（单星）"},
+"Himawari-8/9":{k:"光学",b:"16",y:"2014/2022—至今",r:"10 分钟（全圆盘）"},
+"WorldView-3":{k:"光学",b:"29",y:"2014—至今",r:"<1 天（可侧摆）"},
+"GOCI-II":{k:"光学",b:"13",y:"2020—至今",r:"1 小时（10 次/日）"},
+"CBERS-4":{k:"光学",b:"9",y:"2014—至今",r:"26 天（单星）"},
+"CBERS-04A":{k:"光学",b:"5",y:"2019—至今",r:"31 天（单星）"},
+"GF-1 高分一号":{k:"光学",b:"9",y:"2013—至今",r:"4 天 / 2 天（双星）"},
+"GF-2 高分二号":{k:"光学",b:"5",y:"2014—至今",r:"5 天（单星，侧摆）"},
+"GF-3 高分三号":{k:"雷达",b:"1",y:"2016—至今",r:"多模式（按任务）"},
+"GF-4 高分四号":{k:"光学",b:"6",y:"2015—至今",r:"20 秒（区域凝视）"},
+"GF-5 高分五号":{k:"光学",b:"342",y:"2018—至今",r:"5 天（平台）"},
+"GF-6 高分六号":{k:"光学",b:"13",y:"2018—至今",r:"4 天 / 2 天（WFV）"},
+"GF-7 高分七号":{k:"光学",b:"5",y:"2019—至今",r:"5 天（单星）"},
+"ZY-3 资源三号":{k:"光学",b:"7",y:"2012—至今",r:"5 天（三星 1 天）"},
+"ZY-1 02D 资源一号":{k:"光学",b:"170",y:"2019—至今",r:"55 天（单星）"},
+"HJ-2A/B 环境减灾二号":{k:"光学",b:"4",y:"2020—至今",r:"4 天 / 2 天（双星）"},
+"HY-1C 海洋一号C":{k:"光学",b:"16",y:"2018—至今",r:"1 天 / 0.5 天（双星）"},
+"HY-1D 海洋一号D":{k:"光学",b:"16",y:"2020—至今",r:"1 天 / 0.5 天（双星）"},
+"HY-2B 海洋二号B":{k:"微波",b:"8",y:"2018—至今",r:"14 天（单星）"},
+"FY-3D 风云三号D":{k:"光学",b:"25",y:"2017—至今",r:"1 天（单星）"},
+"FY-3E 风云三号E":{k:"光学",b:"—",y:"2021—至今",r:"1 天（晨昏轨道）"},
+"FY-3G 风云三号G":{k:"微波",b:"36",y:"2023—至今",r:"—（降水测量）"},
+"FY-4A 风云四号A":{k:"光学",b:"14",y:"2016—至今",r:"15 分钟（全圆盘）"},
+"吉林一号":{k:"光学",b:"5",y:"2015—至今",r:"数小时—1 天"},
+"高景一号":{k:"光学",b:"5",y:"2016—至今",r:"1 天（四星）"},
+"LT-1 陆地探测一号":{k:"雷达",b:"1",y:"2022—至今",r:"4 天（双星干涉）"},
+"珞珈一号01星":{k:"光学",b:"1",y:"2018—至今",r:"—（科研试验）"},
+"SDGSAT-1":{k:"光学",b:"—",y:"2021—至今",r:"—（科学试验）"},
+"珠海一号 OHS":{k:"光学",b:"166",y:"2018—至今",r:"5 天（星座）"},
+"北京二号":{k:"光学",b:"5",y:"2015—至今",r:"1 天（三星）"},
+"张衡一号":{k:"电磁监测",b:"—",y:"2018—至今",r:"5 天（单星）"},
+"CFOSAT 中法海洋星":{k:"微波",b:"2",y:"2018—至今",r:"13 天（单星）"},
+"GOSAT":{k:"光学",b:"4",y:"2009—至今",r:"3 天（单星）"},
+"ECOSTRESS":{k:"光学",b:"5",y:"2018—至今",r:"—（随 ISS）"},
+"ICESat-2":{k:"激光",b:"1",y:"2018—至今",r:"91 天（重复）"},
+"SMAP":{k:"微波",b:"1",y:"2015—至今",r:"2—3 天（单星）"},
+"OCO-2":{k:"光学",b:"3",y:"2014—至今",r:"16 天（单星）"},
+"TerraSAR-X":{k:"雷达",b:"1",y:"2007—至今",r:"11 天（单星）"},
+"ALOS-2":{k:"雷达",b:"1",y:"2014—至今",r:"14 天（单星）"},
+"RADARSAT-2":{k:"雷达",b:"1",y:"2007—至今",r:"24 天（单星）"},
+"Pléiades":{k:"光学",b:"5",y:"2011—至今",r:"1 天（双星）"},
+"PlanetScope":{k:"光学",b:"4—8",y:"2014—至今",r:"1 天（百星）"},
+"SPOT-6/7":{k:"光学",b:"5",y:"2012—至今",r:"1—3 天（双星）"}
+};
 
 /* ============================================================
    数据 · 第 2 关：分辨率分拣（37 张卡）
@@ -1332,6 +1407,8 @@ function addScore(n){
   if(n>0)RUN.ok++;else RUN.bad++;
   paintScore();floatDelta(n);
   try{ n>0?SFX.good():SFX.bad(); }catch(e){}
+  const hud=$('#scorePill');
+  if(hud){ hud.classList.remove('okflash','badflash'); void hud.offsetWidth; hud.classList.add(n>0?'okflash':'badflash'); }
 }
 function paintScore(){
   const pill=$('#scorePill');if(!pill)return;
@@ -1628,16 +1705,18 @@ function satArt(p){
 function satArchiveHtml(pairs){
   const rows=(pairs||[]).map(p=>{
     const m=satMeta(p);
+    const sp=SATSPEC[p.n]||{};
     return '<tr><td class="artcell">'+satArt(p)+'</td>'
-      +'<td class="nmcell">'+manEsc(p.n)+'<div class="sub2">'+manEsc(satKindName(p))+' · '+manEsc(m.cty)+'</div></td>'
+      +'<td class="nmcell">'+manEsc(p.n)+'<div class="sub2">'+manEsc(sp.k||satKindName(p))+' · '+manEsc(m.cty)+'</div></td>'
       +'<td>'+manEsc(m.sen)+'</td>'
       +'<td class="rescell">'+manEsc(m.res||'—')+'</td>'
-      +'<td class="revcell">'+manEsc(m.rev||'—')+'</td>'
-      +'<td class="revcell">'+manEsc(m.orb||'—')+'</td></tr>';
+      +'<td class="numb">'+manEsc(sp.b||'—')+'</td>'
+      +'<td class="revcell">'+manEsc(sp.r||m.rev||'—')+'</td>'
+      +'<td class="yrcell">'+manEsc(sp.y||'—')+'</td></tr>';
   }).join('');
   return '<div class="manSec">本轮 '+((pairs||[]).length)+' 颗卫星 · 名字与参数对照（配对时照这张表认）</div>'
-    +'<table class="manualtable pick satarch"><thead><tr><th>形象</th><th>卫星 / 类型 · 国别</th><th>传感器</th><th>分辨率</th><th>重访</th><th>轨道</th></tr></thead><tbody>'+rows+'</tbody></table>'
-    +'<p class="note" style="margin-top:6px">先记三件事：<b>名字</b>、<b>分辨率</b>、<b>重访</b>；雷达星（SAR）分辨率和幅宽随模式变，表里给的是常用模式。</p>';
+    +'<table class="manualtable pick satarch"><thead><tr><th>形象</th><th>卫星 / 类型 · 国别</th><th>传感器</th><th>分辨率</th><th>波段数</th><th>重访（单/双星）</th><th>起止年份</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    +'<p class="note" style="margin-top:6px">先记五件事：<b>名字</b>、<b>分辨率</b>、<b>波段数</b>、<b>重访</b>、<b>起止年份</b>；雷达星（SAR）的分辨率与幅宽随成像模式变化，表里给的是常用值。</p>';
 }
 
 /* ---------------- 手册（2 次 · 30 秒） ---------------- */
@@ -1809,9 +1888,42 @@ const SFX=(function(){
       o.start(t); o.stop(t+dur+0.03);
     }catch(e){}
   }
+  /* ---- 背景音乐：分关卡的循环小节（纯合成，无外部文件） ---- */
+  const BGMCFG={
+    lv1:{bpm:88, base:330, type:'sine',     vol:.013, notes:[0,7,12,7,4,7,9,12]},
+    lv2:{bpm:116,base:392, type:'triangle', vol:.012, notes:[0,3,7,10,7,3,5,7]},
+    lv3:{bpm:96, base:349, type:'sine',     vol:.013, notes:[0,2,7,9,12,9,7,2]},
+    lv4:{bpm:80, base:294, type:'sine',     vol:.014, notes:[0,1,5,8,5,1,-4,5]},
+    lv5:{bpm:140,base:392, type:'square',   vol:.009, notes:[0,5,7,12,10,7,5,0]},
+    lv6:{bpm:124,base:330, type:'triangle', vol:.012, notes:[0,3,7,10,12,10,7,3]}
+  };
+  let bgmIv=0,bgmLv='',bgmStep=0;
+  function bgmTick(){
+    if(!on)return;
+    const c=BGMCFG[bgmLv]; if(!c)return;
+    const n=c.notes[bgmStep%c.notes.length], f=c.base*Math.pow(2,n/12);
+    beep(f,f,.19,c.type,c.vol);
+    if(bgmStep%4===0)beep(c.base/2,c.base/2,.55,'sine',c.vol*1.2);
+    if(bgmStep%8===6)beep(c.base*2,c.base*2,.05,'square',.005);
+    bgmStep++;
+  }
+  function stopBgm(){ if(bgmIv){clearInterval(bgmIv);bgmIv=0;} }
+  function startBgm(lv){
+    if(!BGMCFG[lv])return;
+    if(bgmLv===lv&&bgmIv)return;
+    stopBgm(); bgmLv=lv; bgmStep=0;
+    if(!on)return;
+    const c=BGMCFG[lv];
+    bgmIv=setInterval(bgmTick, Math.round(60000/c.bpm/2));
+    bgmTick();
+  }
   return {
     get on(){return on;},
-    toggle(){ on=!on; try{localStorage.setItem('orbit-sfx',on?'1':'0');}catch(e){} return on; },
+    toggle(){ on=!on; try{localStorage.setItem('orbit-sfx',on?'1':'0');}catch(e){}
+      if(!on)stopBgm(); else if(bgmLv)startBgm(bgmLv);
+      return on; },
+    bgm(lv){ startBgm(lv); },
+    stopBgm(){ stopBgm(); },
     go(){ beep(420,900,.16,'triangle',.06); setTimeout(()=>beep(700,1400,.2,'triangle',.05),100); },
     good(){ beep(900,1300,.11,'sine',.06); },
     bad(){ beep(230,120,.2,'sawtooth',.05); },
@@ -1830,7 +1942,7 @@ const SFX=(function(){
 const INTRO={
  lv1:{tag:'认星',en:'STAR IDENTIFICATION DECK',
   story:'数据大厅的星图屏突然全黑，桌上只剩一叠卫星卡。老周把卡推过来：“先把这些星认熟——名字都叫不上来，后面全是瞎猜。”',
-  rules:['每轮开局先亮牌 3 秒，记住每张牌的位置','再翻牌把「卫星卡」和它的「参数卡」配成一对','『卫星档案』列出本轮全部卫星的参数，2 次 · 45 秒']},
+  rules:['『全牌速览』2 次，每次 20 秒，先看全再记位置','翻牌把「卫星卡」和它的「参数卡」配成一对','『卫星档案』列全部参数：类型/波段/重访/起止，2 次 · 45 秒']},
  lv2:{tag:'分档',en:'RESOLUTION SORTING LINE',
   story:'分拣流水线卡住了。五只料箱按分辨率排队，卡片正从天而降——0.5 米和 16 米要是投错箱，下游的图就全废了。',
   rules:['拖进亚米 / 米 / 十米 / 百米 / 千米五箱','按卡面载荷的最细分辨率归档','错 3 次生命耗尽，自动进下一关']},
@@ -1973,10 +2085,12 @@ function goLevel(id,noIntro){
   sc.classList.add('active');
   currentLevel=id;
   document.body.dataset.lv=id;
+  try{SFX.bgm(id);}catch(e){}
   sc.scrollTop=0;
   window.scrollTo(0,0);
   const begin=()=>{
     if(currentLevel!==id)return;
+    try{SFX.bgm(id);}catch(e){}
     if(id==='lv1'&&window.L1) L1.start();
     if(id==='lv2'&&window.L2) L2.start();
     if(id==='lv3'&&window.L3) L3.start();
@@ -1987,6 +2101,7 @@ function goLevel(id,noIntro){
   if(!noIntro&&INTRO[id]){ showLevelIntro(id,begin); } else { begin(); }
 }
 function goHome(){
+  try{SFX.stopBgm();}catch(e){}
   hideIntro(true);
   introCb=null;
   document.body.dataset.lv='home';
@@ -2221,9 +2336,11 @@ if(!/[?&]lv=/.test(location.search))setTimeout(showIntro,140);
    ============================================================ */
 const L1=(function(){
   let pairs=[],cards=[],flipped=[],matched=0,streak=0,round=1,lock=false,shownAch={},misses=0,ended=false;
+  let scans=2,scanning=false,scanLeft=0,scanIv=0;
 
   const grid=$('#mGrid'), hintEl=$('#l1hint'), roundEl=$('#l1round'),
-        poolEl=$('#l1pool'), pairsEl=$('#l1pairs'), manualBtn=$('#l1manual'), manTimer=$('#l1manTimer');
+        poolEl=$('#l1pool'), pairsEl=$('#l1pairs'), manualBtn=$('#l1manual'), manTimer=$('#l1manTimer'),
+        scanBtn=$('#l1scan'), scanTimerEl=$('#l1scanTimer');
   if(manTimer)manTimer.style.display='none';
 
   function currentPool(){
@@ -2255,8 +2372,7 @@ const L1=(function(){
     ]));
     flipped=[];matched=0;lock=false;shownAch={};
     render();
-    hintEl.textContent='开局先亮牌 3 秒记位置；点『卫星档案』认这 '+pairs.length+' 颗星的参数，再翻牌配对。';
-    peek();
+    hintEl.textContent='先点『全牌速览』看 20 秒记住位置，再翻牌把「卫星卡」和它的「参数卡」配成一对。';
     refreshManualBtns();
     $$('.bulb').forEach((b,i)=>b.classList.toggle('on',i<streak));
   }
@@ -2279,11 +2395,14 @@ const L1=(function(){
           +'<div class="aArt">'+satArt(p)+'</div>'
           +'<div class="aType">'+manEsc(satKindName(p))+' · '+manEsc(m.cty)+'</div>';
       }else{
+        const sp=SATSPEC[p.n]||{};
         back.innerHTML='<div class="pK">关键参数</div>'
           +'<div class="pRes">'+manEsc(m.res||'—')+'</div>'
-          +'<div class="pRow"><i>传感器</i><b>'+manEsc(m.sen)+'</b></div>'
-          +'<div class="pRow"><i>重访</i><b>'+manEsc(m.rev||'—')+'</b></div>'
-          +'<div class="pRow"><i>轨道</i><b>'+manEsc(m.orb||'—')+'</b></div>';
+          +'<div class="pRow"><i>类型</i><b>'+manEsc(sp.k||satKindName(p))+'</b></div>'
+          +'<div class="pRow"><i>波段</i><b>'+manEsc(sp.b&&sp.b!=='—'?sp.b+' 个':'—')+'</b></div>'
+          +'<div class="pRow"><i>重访</i><b>'+manEsc(sp.r||m.rev||'—')+'</b></div>'
+          +'<div class="pRow"><i>起止</i><b>'+manEsc(sp.y||'—')+'</b></div>'
+          +'<div class="pSen">'+manEsc(m.sen)+'</div>';
       }
       inner.appendChild(front);inner.appendChild(back);el.appendChild(inner);
       el.onclick=()=>flip(idx);
@@ -2291,7 +2410,7 @@ const L1=(function(){
     });
   }
   function flip(idx){
-    if(lock||ended)return;
+    if(lock||ended||scanning)return;
     if(modalOpen())return;
     const c=cards[idx];const el=grid.children[idx];
     if(!c||el.classList.contains('flip')||el.classList.contains('matched'))return;
@@ -2359,6 +2478,41 @@ const L1=(function(){
       round=2;setTimeout(deal,600);
     }
   }
+  function paintScan(){
+    if(!scanBtn)return;
+    scanBtn.textContent='👁 全牌速览 ×'+scans;
+    scanBtn.classList.toggle('on',scans>0);
+  }
+  function endScan(){
+    if(scanIv){clearInterval(scanIv);scanIv=0;}
+    scanning=false;lock=false;flipped=[];
+    if(scanTimerEl)scanTimerEl.style.display='none';
+    $$('.mcard').forEach(el=>{if(!el.classList.contains('matched'))el.classList.remove('flip');});
+  }
+  function scanAll(){
+    if(scanning){toast('正在速览中…','');return;}
+    if(ended)return;
+    if(scans<=0){toast('本轮 2 次全牌速览已用完','bad');return;}
+    if(modalOpen())return;
+    scans--;paintScan();
+    scanning=true;lock=true;flipped=[];
+    $$('.mcard').forEach(el=>{if(!el.classList.contains('matched'))el.classList.add('flip');});
+    try{SFX.gate();}catch(e){}
+    let left=20;
+    if(scanTimerEl){
+      scanTimerEl.style.display='';
+      scanTimerEl.textContent='速览 20 秒';
+    }
+    scanIv=setInterval(()=>{
+      left--;
+      if(left>3)try{SFX.tick();}catch(e){}
+      if(scanTimerEl)scanTimerEl.textContent='速览 '+left+' 秒';
+      if(left<=0){
+        endScan();
+        toast('速览结束，凭记忆配对','');
+      }
+    },1000);
+  }
   function useManual(free){
     if(!free&&(MAN.lv1||0)<=0){toast('本关手册次数用完了','bad');return;}
     if(free)addMan('lv1',1);
@@ -2368,14 +2522,17 @@ const L1=(function(){
     startRun('lv1');
     streak=0;round=1;misses=0;ended=false;
     MAN.lv1=2;refreshManualBtns();
+    scans=2;if(scanIv){clearInterval(scanIv);scanIv=0;}scanning=false;if(scanTimerEl)scanTimerEl.style.display='none';paintScan();
     $$('.bulb').forEach(b=>b.classList.remove('on'));
     deal();
     if(!S.l1brief){
       S.l1brief=1;save();
-      setTimeout(()=>{if($('#lv1')&&$('#lv1').classList.contains('active')&&!modalOpen())useManual(true);},3900);
+      setTimeout(()=>{if($('#lv1')&&$('#lv1').classList.contains('active')&&!modalOpen())useManual(true);},1200);
     }
   }
   manualBtn.onclick=()=>useManual(false);
+  if(scanBtn)scanBtn.onclick=scanAll;
+  paintScan();
   return {start,deal};
 })();
 window.L1=L1;
